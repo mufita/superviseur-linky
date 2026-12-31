@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Superviseur Linky</title>
+<meta name="description" content="La consommation électrique d'un logement en direct : alerte, délestage, coût et CO₂. Projet ESP32 d'Elie Mangoy Mufita.">
+<meta name="theme-color" content="#14663a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314663a'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7z' fill='%23fff'/%3E%3C/svg%3E">
+<!-- Police Barlow Semi Condensed, licence SIL Open Font License 1.1, https://github.com/jpt/barlow -->
+<style>
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAADSwABEAAAAAeIwAADRQAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGnAbnF4cTgZgAIJmCIEgCZwVEQgKgaJEgYlyATYCJAOEJAuCFAAEIAWDVgcgDIFWG/ppJdNtnnI7QKHMfZGNoiSz5hVFraKc9g3+/1tyYwz8Qc3qWHZK1SiUaIkm0aiCFG+ISqEtjJwVHH/AL1S4LjaGTUdBklgs0VIhX77xeToY1zfmj6tXm/OB9GSGzH+9skwt2I5sB2o5lIJ1MgOTkDXBRm2aLUENswMtmCxYbfzISuPeyk3Gwh6Ikn4cHiHJbOs//236v/aZMzMwmAcCgw1ECCFNCFEmokRonYqGmtnXvX9PJb2ibW+emmL/7890Zu697+m/JTAw7Rq0VvBbDrHyTYocJoWwqoFPn6IFrFM04enhEH33MwdQMJuj2eVg16BWbCykiVgt3/C4rUfGA9kwgEMFFVoY5RjSioyKIxRQUERQsC4qvfvfi4hfFf5M73daNaa5hJ90dCItUMtKbeXdVLhOLUuSFa4uwDCoU6V1l/NacoHgHAAVAJ4nfekTFBhMRZxsj4Ei3WhTCidIQPPGq1du/F6byUWVsAJfmVT22w3QwYbGlPAda4LSec9F7aJWV33t8fyPs1qHk19fSZfzaH/4R51vspywo8jI0rMMYceBT2p7ADAeL9uNK5u135sUCDNzzYl3a1T3XwHw4fjWyDqFkGxrDDFkg8XYJ2hr123f7Fn4/zPVbOfvYEWAPNtcnZwC7xyoC7FoSDrnOqZqMbOL3ZnZRSSkBSDKIqkAQDwLQbxHgheAJf0Ehks8OcRMZ5AQFSJEOdEhpS6l3NqVi8pN6aq126sERrGxKrNQtO+0JyIzv2T3Z7/UETW2zT1DBAkCwuMQEI3d3zYHAczuLngydoyAiEyIhRNx8yIBISQsjKgSiCaFNMggWTlkkU6kSw/SbwgZMYKMGUeOOoYQQJHQjt3cTS2D9cOrw3thxQGoKQTQ+3cH98IAYADCSNmOMeCs3uPvlIwkcICFblTZnNXm7LTfSeddddtDDDdhCWCzzRRVVSbHHWdGJoswk+VKCDPZi6lSzGRdys2gPtLh18vRkGqNeM92UPYxiLLKrPQVUWYRqoqpZnlVBqF27vfd7bKGEW6d9Q45jCpg5HT0CQYMegSAQIR4KgnNINhXfpBLMNMk6JFgBeNvszbFeHm0haiIIsoAxxWAsVImGDRBAnq5ya9cu8HD3Qm/vaTcdFmt4HjPWa9h2f3O7As+ns/cm4fHMbcnHLhf5UCJeT0ZWNg4eHj5+AXUUbUYMGpccV7Vt79UBBKo1iPW/h+JlHWGbylY/0aILGjI1PcijOGRHqidWWdi65HcTLrEcGZlpgveo9KJef9G7C9ITO4xA8AICpjAzCyaE9tb5KzkZp4+8xLzEfhnD1So61asM3FAok1rRArS0ACN0ATNkJm9pVPZ+hXa0uVYN6CH9fZYnwz9mWJXdH1moGODOQy1DXdgJDPahTE/fLx762q2HmyDh42zV1u2pxGCzeRultrHEZzLlXOJzR4HJABa11Ie0tAAjdAEzZDJZAt016wHrK83vFhhQ7GNYHukHlIF+F9kIoGjhLNIoBxbNIMDP1/cziEMEE3qyZhPSQiABElXVEeihXEbd1EqVopsTBF8AuBZhoVMsFAkNLHkwCetjmsdabYzIGz9gCrLK2k/4feo9mjFUB9OmuBV11D57Adv9QozquojGcnsoH8U7Wgl/MSaEf/kjc5yBcSgXI44Y7XBOSjUo3rTfndkD7vpmy0cNwShQbOoLr+Hybo776p5+oYhVEOG3mNkD4AVtUGuqrfUxMRRFNYVZv294jx++RxsogOkOGNsqEh35haQ7nLGqZHggbN9c+ikHLJ1di64ZEMBpH4EAA+VXw1GWFsVh1xQK31oUPYcLfGprX3LaHb4KMQXWtkoe1WFwUdwfUOnoHsyiLkD6BIi6xMCwPvdgAXjlry7Bde4KqawO4UQi8nvDmBmJbNzUrhFWDTICCBcIyISESu73wKwhSAUYgkRYpsxUpiym2yGJoug8sccUDxYR4/NLpu8QkDXw9SLBRGQsnNVNwkwaLmrc5D5AAbm0wifqsJ8AMvdh5OFH8ANAT1nuEchGGQrM9Ke2LThwB7Pp1l4ovKljX8gXVydXEuihUawBQLW33n8RAvuaB4WizB+iDeYSsV6O6A/jgYIFeSeB4qvkJsTPRyMdjoTB7NHhxnsJG5BaV3LDnMyK5c4IhVQzT1YNX4PMi9RinJZtXGO80oNrenTGfjx8RmLYN0Z8EzKHVSpppUfe6zEIOhFcIvcCeL5zpbEpAAtciR5OsWwER5jxvjssYcf4xSXJGzzWUumGGQVRasiyClGeYXp3JVZQRdBtx5cr1MEfYqiXxEVFYkuTGKxjGXgIogUkUpUzSRYJFHsoskwKoJlbMKuhFsHhFMd4VJBGIULk1hsxnIxGTXKgBJkPFMUZWHbgBYLNtjIsVPAdmFVMGG0zwu+oQaGX9n4Sd/H4254FmIqag6Rh0+1mmb+UC+DpmIKxXtSFDTrJbliaY2IiT3OW+Kq6TH/6lJd1EbDzMeS6zZ0sumQ0KE7Dty+pJ6qfRoJQVchaIkZkIhSMBOlOFcGBnvKzJXThP1BMXMoRk5F4Raujb2w58OEi58UuzrFIVhI6oUx9x5GoI7tKAkxhLANS9iGRWzD1mLZgCEGhDl2Yi7crgtJu8yruU0VYkf2IEw274KhTaJg2u5xNp6vTwYH9gPLgFIRPdcWPFWEluvKXPoqLXsYrGCBevC+Y6Ya4JcRxbaBylShMgIDgbkrQa3Cs+TD30zFmWV1GTFrtbPe5L1et+DTvuqHfuw3/uCv+Bf+o37q+/wPULXqNqpsDZP8iZv0C78vDkAt2dS26F2YqLOuUHvz4TXUPn378/03tHJIM2AcAKx2N9EzlYzXl2xyyJyjzrngsG222+K49fZYpxp1mdNOOpVOOY/hpf7tsctWu52113UxSZq0Bi2yWuV0yOsMmfrdevXpV6QbCIrf2EaNGbfDRTudITExUqRkNGrS7M7yN3nzOFBRdYGJOExoboYZAPaoBE9af+KXbXn76j4G9jf/A7X39dHieT2h2j+bF9V3D0H/6eLw4yUozfZ/Y3kYGfD1EtbLr5SufwW2rzP9GGfIyx/IPF0ZZESaqRw574kKMSTDDiSMWpFAtZxVZBAvvqIAtCfCwo0FHdBFxKiFLQy0JPtJxr05aA5kHKSW/GLesb4+RmW0u+er/M66uLh7D6080c6l85p6QpTDsXVe7RsZ8Twh0cMQVCvy6oQNO7TgwgV5/NWldZKj6YhSDt6Ucdv5HUK+y6uM5YsR0ynKAmag8GgoqDe1THsdq+qkVt7KgBZyMEO+WbWQwqLAVRquYKQ8yjvRbGU3ZE4zp8SSQJRa5vum81K4MHycLu0ypax5KUpt1iYjpUvXBNnbkV6KWkURGIHcUwvK3AqUg9IQ1HlvpLKiZHY1oJQtcq0gItO23DRIx6FY7r0UCz+1eCKrX/OaSuugk8ftELdc2rEg5g3Ur0PgDh5dpm1VlEEj+x2YvZEh1xhUQFwnSmT1jNQ4lIs9aQSUzrVyesml3hlCUi+NNBaH1Y4UdMYp4Uh73oOQqdKjLDO3BCWR5yP3iFGOV2iNHkXQMpuorlM3nEPBldZwrKlY3hNhwgwYtUZWMrHGTywT0p+3gnfirecr2lBYX+acvreiHbsJJG388iZ/wwlqIsHCEmF3G3KoHWqcneKSS5PjFR2MyBvtUieR7NSJr3uh8HZoj2npZC4g19rt8HX3O+L8jl3t3Shwct90ViWkSulINrUscy22H7APIS0JKPjFixkLyV3zTRu/1154WQ/gLEeHmD+n57TRxsmmkl90sdpYbLnHAsyHIYlE/y+pnhr2YKHE8l6gMyhGtAalJVDUqMTcwm4jqbrwryzKrFwTVQUk6WasGijukcRbaf2RVfSiwJNq5JMI+SWGApKA6iSOgpKIQpKE6iUZhSUDikjG1U0Qi8xJqfy6FwQ16XX+qFt1M1GT1/PRMdOkeT6fJyoW+KaJU509Z+SrQs8oShVj4kyCSTIak2LSTAPTyLYATQC7UpTNj/SXGEhbDFxs0s1bvDjcCpWZ9pdOUTEHYAL79klak0w/dkruQEBt2ldfsQ5lH6zHXFFEXRyFp6attchMY6ftbwdeadDTgQU0SRadJCWVRu/fLbz/gIj03slaaddFnZ8neaDBRA+HGEpfRhU7Ud9qKhaGhEkK/9rQLhQmS446Jon4/El/zjf3Q5ZNCEcuDQ8N2hVUF6/3fH43CO+374lwf1Nyp5ilXdPE/nFuCUCTC+iipxs13/WUgjIlwY1JZqh+GU64rZqrsnF1zTT1blSIHGd0ZBzThIxfHtOftkzNwhlbocjUHg5nSkmR8erKmkgC0y6ijNOaEyock3lJhZ1vRM0FMVHwaJWE6Cl3JU6SR2kkZ0Klp9YykeutYi8kDGJcjMiRZm2mqS9Ghc4cg4xOnBnsp6GT0gBXhRMtCzUa8S7wzaGezQkjknfHfV7NaNYcNeh1p/Hg+8HijTpBP/O44XGdesDWjg7REzAbGdPHsOV2LKCxurTqQl/VeeDGd9zW5IM8xsz4NA+B3Wnk3GGwJ2X1JKG2lbkwJI8Sa7Ya0UgM3jC1ogOcRPOhmYBcBgsa1LIm5iv4KIoy4Ep4ffs/YhLMRDeSz560kTXnwybuTV00thrdCRw23lXPuJdG18owBUxYnvkf7RDp5jXZmy+ulsl0CQXUjLAzmFNa1lWi6e3BmwU1xjlegRadgWdHON3Km0UH7EUoS4QWN5PAEknRUgXYh2USoeXNJLBC0vyVOAGEDKswoUoLCazGitYsBRTWYkLrWkhgPVa+QTRkaSM5oE3NJLBZUrRFAQ5gTiJUbSaBrZKKbepBT9pOK7SjhQR2YhW7EEGwGxPa00ICe7Fu2oeCXkuK/dgI9c1zAAb4QePTAwyahyZsokWHZcJHZEJHV6KPOxzz9MFxT584gegVTupXdEomdFomduZp6oeznn445+mH855+uKAjdFEmdEkmdhlNRbjiKcJVTxGueYpwXUfohkzopkz9t/BrWuvulNJ6x/v6cxDvvJlepzZ0FHa25ov24KgVQq39Hizd8NE+etbr/Pr6ez4GOgR8FAJnAADWGkMIQ72bFhtKLYRGo6CtxgkzrQWGmEbnztFDbmInYriHKmB9hLVcMcxGV14/VEGscYS3CmE9Bs3//M/Yq9X2bUo6PnQ03bg7MIi3iglbPSaZ2zYJa1eM9p+UFNbnjSU0SjV7S6WwLEZLym4n4baCASHB6fX5TUczYZqdQUh0fN2/bq1M2GZradqKap32fu4Eob5/PCUJpZrruoSQr/JAPa/wKdGo9rXckzXVKPGdpkacziTFciqRFCsF3KUF5SG3pIp0qYV7s1mdO/O74D5GAbSORWIpH1ngB4Iv8boC51blb8F9wwp2kXxw3rSw6SdLlARDsgI+Jdl9NvRLn+BKCoUQr6vRaWg3QRpAbluKueFMCeCIwuvDz/sUjxY6SvovR8BqPJCW1xIP1cL+T5aRkb5d7WIlW9voSPGjsnD/XUHspimlcj9pL6lyCoWs2TO7sE3rgwjQ3ArEoW9iRnXugv1OOlLQN5AYk5wNfIr6cp7N5s4kKIsCJMX/T+JqTeUKEeVgTDRT0mLe8ZhwOiPKbkJpVMnQihJDdhf7ybMopxxgVGZemoJxYLMxqV0BqfAsSswdEuWQG2EwPmn+x/KIs5l56WhBPyhVzQAmBnZr8k8qMPH54P54Mrg5/5DE+OcCFohljUBpKobzLXvTzpPadWGcT5rBrHrHPWY5l0iv3Qk1q4pMi/rJ36Vs1Dru7rfSnbmhxBTfAJQl58TlC56xkaBU8IhYQo+KXEqChLpCOwOZaqRAqexvp3WFl/w/KBX29Y58lRMhQZarmUaAQBEehK8yJ4YCsDvUZ6RwmijFYf+ZiXaBbQC/6XSKZac6RiIgeGIiKpOZOleKa3GLrrAaIg+3a7wPI6hw7kmjoAmh7p89tC7hTh2RQR8/A67ibTs2guHllROnyvlDjSuUE5Uh/HsQTJS+7zfo7hRSclG7ZnpZDcrlyFPiKbZTLT0En9GLkrYaNYG57jzjDkw8yjXjfPkjAukMJTNS8msMPEIjbyKaLoVpWK+lpePSWpcXHqiWkt/TXG1VSH/oJskOCrf0oFYziAZUpc6CmIaOG76ChZ8T+QYx6CrbPCTxeipVSRnEDWWnqyWd4Cc6yT5F9acyxF6KRxpa75t0kKl39lX4YDbZDfDNXM/OSHshgjsu1L/HXgsLyTZ0nz2/vUtO/dII+R9G5VSCmcTynOxooyKRIQ2t9qzkw+uKGulo6SjDL3bMW4/wEQEDgpXiweW57RaGxgja3/pUunBFvkMa2ng0wdk4mcWSkrj8447QjdA1x6GM6dJxjVLPk4ZqXlDmOXT9Ln4wwkX718K54qXnOf/oITBFnaKZZLOjn0RhYdHWEq7L1fiWAyEwc6pcB1NQMhxOgsWZjpSEWA9NWTaVQTWc3mGmDsX+BsQmCO4veR+4Xs3u21WwE8J7RuJQIjG+ye7pMnhNYHiQ+bPm9CELETaaeamGbm4Uo6Cm41vYGeor2rycF4paIbxbVnK5EWZgDVFrqG/0ACst3bueGo47YA6F1CiQdGjGm9jk85p+snrmK+Cyh9LC6PJmgJOLT0CkTF66IyPRnWjCpLCIZlo1x1AkQctx3wBe8lcl1Oxth0/UoomGmLS7ZjxPusWIbfguFUbnu64weaN2IlzG4BPYvCozi8BAL9coa6o7BXbLhMTN7/q2RqtlT483FX4//CCzLO76puQUUnWTCUnLuxCRC0VnX+QiJVzLSnxX4wS28fxi+WMMy07y3SeqNxbOABpItgPbYFDF5ZBVSEM08VTXFrx4mRHoWy07N5JYa/fyAbxknk2zbzStGiDFpBRkVPyLS2LqcXpoDGKHGgk0Egye+CKczpgvYdMT4ppZKaz9guJoS7YgqVhCtvDSFLtAGZ/PG56Nm7peXYurXATcsDRZU04GTlPBEgwC4ImFyWtqT6u3wNv5K9BUnoWXJz2nFwnhwUquAmItFBmi2yvSPschHHRwceGcCBNaULOdovr1RAhsvfcJ2iurxl+HkhWbrPsecbzPqVwjfsYmkj7H+97FT0uJCJGUb+vLsOfpEHNMENjf8ergitkykeDt1ic2ZOhmgfSKsjYF67XlFEJjk08tzCXf4KmeOMh2ycC60vDezkkeEB/rjmdDmsNUSE2Idj9NavIZaQASK9LIqgDFHUvnlr7Vtjv8n06T+4pwfXp+a0hKG9umZKIa3ObfTUKlv4TjYoqYp8jRycLv5AU9xFxyEuSUfgswsGA1Y+fSD5nS6Wzp+SRdfnu5zdEgR0+oPCbgGsujlXtpngk2Ac7I5vz1bGDV2I9XUtmvfxHwh4kGDNUlGn7qo9nYupqO8vktvb5On15eF0UVJb0QH18jjqTVjux24vVEE8AvhFSzni9ZRLyx9ld5ZHk05D4BIbUjWXBz3zav5mHTSovEVSYbiFqxKJ+PAfnqhAnS0qKoMpnw6eKY10nJ/zne7JOiqxt5i1WMhS+9XzJ5yUyh5fNGqtXNxGU1RzWC91yfmG8vldSU9leu/RuS1FOUV7XHwP9FX7Q6ytWzmFevni9bFyLoYiE6kp95AyefJOPkuI9MIUd96sqfC4sLuWlQAue3j6BnhufncuWY0olnsKWdh8C9APS3OrWtrtb+PT+9i+M92iIAzwEw5HqOVmwzDnS2dBpzRT1BFHFjn50KyqAPYjAYrTu0oV2rvnV7q9apQhi8hhlQAhT7yvMYJ4wzM8PUv4/Jobld9Lx7pYahmv+PBbz7YDfy6h5KUxaiSbiJQE1yIjb6KrrLp0PuS4OLxzNYpljk4EvlIiiQVN2sOn1IXQTgK+U7uRKoA+B+AG41sPCh1qeAhwGow7JNkM87YWfli7292CWHNW92H4O0sYb5WVpBb8zZlfbCKkjWk7XVU9eo12xv1e7EtNi1pTOkjX4GshCAp890vLhs/pB31e1vpt1MEwAPgujSi7lxrk5fg2Qwbxtt0Zys91Udn8arVi/V/ABKI874fbshM6jrxAe/LYSQjvW8zEcfpvkN9zeQoWfXssmVcAn2n0DJFKYpzCZPM1SLz+t8ALBheJbrpY/cB/fL9/W9Q8FYozeaYDZsGr2BhVHeVlGVZtz4sky2/mXN4almBun+tx8ynJt0b5PNw+Z3HnlZ6/7Y85VDBmOB4DkKtRF2uo48U8HBI0zNd4YLK96Ii/U36rCTejF+ElNXjtzfo8dyHe1Ytge3rAKA+W64sOgveR1BHR5SjwLwMgCjDtdjg0ZDgeBF43O9TIySmiUTSqcomLd25MR4xFTNvNFRfEU3oVFP6BSlV615MdSb0HE+G0q55a35pSWNt/a1E7YBPTFriayCUgnn306DpwAYVZpbMbNylHiYVtQaUxaeiWWeN2qW6g59q0DeeKcw9FJAh0fMqYXFHFHEDL1WDmnjbNUhnapJ0XiAyPgULo3Wb+hZUi463r/vZBGsPgaAtU1vCw5AJHuj4nVa0Wz2BzSn+wzf3dp6Av/sefgDAqquYafiFfTm8xQ6UoTRJb/1U6CFvxbKYJVaKkSRIdG96IlDuzzC67udnE3eBjPSOATVTN/OQ/qq1fvP8ZDMjzf7qEJOPTpELvG2XAqTyfnXxyZXIoOwecGMRDJ/xk/P0wgWlqf7538plS740gwPCl8nlcRqcP0u0BZSQBTjVS0tY1UKpEgzcW7YBaoDd97mlhLoqjQ2fCqjVXne+WwBr86oaqGmlVhI1zVH/vFBOuapqDPrjXWPxXNRALiyndLmoFeJ5AEoQQNj0Sj75uOyNgBcaplUmBfc87jN1nGOGQqF7L4Blg7ixdyn9DSEsdTeTfxD4zcRxJ3Btra/z/ace6sNZsHy87RSAvYt93SugT3lRCwyOvsmqJFOpp/JVJLpPFp98LxIdMnhabMkHAdF4os2OmWpo5d2C1Jb6RqNx9q8l/Hmim/8pvRVXH+klaGa/7f5SxthN/LoAlCl6SAD6ZXEM5Ho5GjTEd5U8mnJg3SsAd9K0aEbXM5J/qGN/maWDpom/ajus3/3HdYnnB0XBWZDdeEBvQpmMBgANDY53pS8PHk5uDdee5u1I+/0dhWj1d6gCm8L0v3lVCw9NgiiX0YuOmRNAJwCgMnH7hJZ5f+VgBuUQByAvanH3NsCDNwIK6nrFHvDfAfJ28GzrVrHq8oaAOKd7t8V/mR5a/Ga+cuqX7mZQY4yHp6aFfo30yEdK+siesOwt39211q6qyvq9KxmYlC9RGfBOg8JhYei3QadJ3qXULStc6REjWfjs/V/sezo1RLpabTDrTXfhHSsdV5j0l0WCN7zCUtCwTIB7i6BGTraDc9uY+lLGyCHl3DPW4L7fWzjw3oWI8SoxY5pSNDP5wB5RLFeeTdpoG/MQylBGHPrTSn6MEyDpIuOsthbOtPEnAia+Y4MMTtjbPKh27SoLZ8PmqCGs4kImCUdynUiydWoncLlOWTtL7vf2lwIY17lVf/CdFCgolsozxlF/hLz/hnsOkcrp+DAOpNlHewf7Y5Fy92wb4GpfQwOllNxYfE5l14o0rueEYnvceG4HnPdJ1Y/bbNbN/IPb/KqWRg0DXzvF8AeDtWGRm8miL1Mh9n4/6eus//07cGC93cmmN5ms38j//Ak4b5eeGjVfPyDRDIOOff+b7wyHRfszieshrZ/BrWU0CJebQZ5/HEm7RXWU0qeVrOrKEKWnYhOgnKks7LP0+456IZXxaKrGxp23HjYxYk7nd5iLJEcSngqNKw7dyjcKd0hrG1g36158HuH6F2tpzQ73S6/wZ/b/pZ9/iPWrGHkFmUwoPfLAdC2mcOb2hYshB60EOKOw9bpK+XaXiOEsfgBd29sdtYZb0vlXJlsStkeuoROzkB0ZBhGZwchChQJKOHhiir15BcoMtJ4EF01Q6En24jbMpX2WHhIYsHnt3q9lrbeimr1arNP8vlUi3UqeUhWxk0bJr9jsSa/5VQiBcTUNSWTxad8cJkmO9+SyRo/couwL7FXKs1VLKQkUD1pBH4G4jh5dHkFNPUdBC8MvmjSG+1+vfIk6ig4WsXxqj2zmwNUuagEkjTfywKmBHok1kkB8kutld7pi7Khl2tHVafg+fNzbbn583IDOXnyPZ4/gA5xNA4tR4lytA4NB1XvvA/O+8H31kTW12YaMBghO+FFBS3vnjIb+jvz7ztC801syq4Ilizoyy2yDxWiRfuTRwVF5w2m2nsxLGnUtgwsdSXL0O/6R40OR9TXY3NHyjGGK1zHYPQxGI36gf2C5nWrF6L4SYuplotTgP41PQDivRc8lR+LhLHaMbp703Gp48Cjf9z6iH9CbJ0UgIsKmxdbwHpVCKri7CkFUqiJHNleISHvB2ADIdrwdpVa729yGvYxiYI3GBwK1Lh7q8gwox/mNUZW9TfxF84blkrH5qzhN24/hJoDdtolWd6FfwJwL4QxsXizLW6eFXlglrX1uRpH3hP09HeqOD+bYV08ke/pHs1H15Zv5SrZSaHkRfk4pGMmTPako2FwmwS9WWowyo5r5asQq7WqfZ637mEXh3ozAIrIfHeEtPkQq6b9bxLnES8KF2P3Uu0ma7HPStgHLIs1BrODAzn1j9WkTcS3S1NKo6kb3frjc35F1WN6HJoFXRFI3tonrccyd0lEd2zyceuNB45MylX3DuDcwNb7UPm924NcbvCw4YyDarDFx/O9ioMIJpr11g2N7fq7JrvQ/B6VaMHquU22qlVy9Q1thsbQivaT8Dzfuuy8ef25phz8eieAQl1xH+0gcDJee76tFqJ4QALedJngPcwyCe9s752/LbMkXL61H+Ta97Dg8Ayma3QJf2DRtP6xOmvbHdWO4UAoPBKpdq6rd6i/QQGxbq+Qf9XklNr4oNdSmxMB0PaG2Hn1+y9E+wIWzd9dmdx+zED7yWl5kZhuPBJPxlMNp1A+enD7QkoPnkwjEutLMKbfzXCNhGeHS4Fal6PeeZHczvGrp/jCM2vTMsnInFMCwbvLAgzAbnkuqvjdId3PKUxikcCZ8TOIyEtME7qk2jMcjoZLgRrX4RaSbfG8fCY1MRCr/sC9JG75QX4KwphrvETKX0OMzhW27JyYEgj3zBlGZZk5Z4XCM/n23am6l10c6lMBJu1bSlW8/BaKP11hsYQGcxZHZ9602GyzWeWeRAKQyvn2+7b3ai3WtHrH+zb3N6P91IW7FPCVJsEz+7xcbvr8vHRt4z0HRnjc0YNntsr4U0dWNzVNHDkhkj3vNDRmDmkf7ZmXz6THpfcyWpCs9SSke709zrS/2nnEpNlQ5RkOx8Ilf417v7L9uts3rBlpkWTnTmPxc4TostVTAiddkWE0fwgzYtVqw0coYuKzhtzPiwTfCN6mqFGTOFECnHd4cLxKrYmnR4zKeV+XAHyXcI4c1nhIV46ZxNJ7ld7K6tPTJYCKF1Tc0W6XyF+UyX+UexBGFgJlUGPR9/Rj7b1jpaT6pvTMH8KJP3OjfVVvtLaf3fFaFSAdM4nryDSjj02mdvXgTmcPhjfM8kk3OuVepg4atDN1vpKUZ8ik2RDoVpu4KXmwp+cGekGqZu+MnisBFxXULgMU/YCF8m+Ikwo4UzAjS2KYZ+0GlPlnu40aubqZy5AUdh8Mszr29ZNC3959tBaMO9/8O5q8dR+eQ+E+ajfN3o5A9BCG0W6w4vI6shcOmPBQ+/T6DR1v40ET3EvzyRRxw2srVxheUcT2EUMy/Dt/v+SCHbOejZDxojHvqpXNaPRVzApO7Ljf9pry2sfPwB7GzaX4i7b7reHrPnkNtwpvyGaczmzfLcJbG3gfT+vCFuWOZ4yrbL2lL6tksjcAF8ILD1nvt72IXvvYzQwPfObxe5Wv2e63GmU7SoDdfvY2uB+AFwHIcex9Do9urHRsKEcjhRn4wipc+tcBuLQbFjQyEPGdANWWX39fxPcIirir1dijYad9XLCwggbHYVPhBIdMYYcaJjhO8xqLx8nkuJXnAE1S4R975mWxGEeNEssPnmBSAWuwoYRQ9t5SAD/GQHoQBv0xsBR0nvUWHY/hBF/6YUKPQg4enc/DfXk8XQwiBKU6+ktqKESwKlkIQCvSH7rKBVzT/qLQ9pBPh/UGuwZ8tniFpwlXePloAUaqHOKQfe8ltmHKf06wRWf1yAmtpsFwIfu0E7mltzrmBbB/pCuWmZjTZ9/AAnK1Pi9AsW8PIjsxkUmMJOEgmX4mC5NhOnG3SPaaygvAndQ0504UvjQ0fZCaqnvyQFs39ypfk01cX/woGdgFwCQ4d56Ud6PdPbvapIfg2m4jAuYJiI6k4E2sJYkEa+lmeorGuWtv3gTH6ZtjknqbDquKZnxSJV7LoI5VtZ/MJcqPzRTV/Nrcq3ZXsVSbR7cItqB/+vWqhjm2BPmZGvbZm0cPFC72mJw6BdaiTtVtXIrCURjdvLQCoiNBGO2GIArUBaFwsPGGfR6F3KNE5R6PAkVxLahyHvk+k2zBBR9so3V35pomS6UVEkmFVFYhiXwwyxTrXSrOLSZuF5z21myY9Ee29jYoGfn8WNhpwcUNHXqHWcBMUwd2POY0tSoPu6kARkxVTfX3AYbwM5601bVKXj++ZsVYZHMgtb2yh8sIWidKFoc2UrdABGizLkohqjMwJrAlN4eDV/U3KJDxeRevyQzin/6dXt8X0Ncdq6tr9Kw2jHKox+r+V61QaHCJngpJ8ET7UO9Eutvl7D8kZusIPtESLPTFjUlla0RvJ3oPitkUvQPo8Suu0S2uloM9yoVicXIiF/QI2KZGCW4eFPC7+c3/LXfqGz/WSHDLYpHkClpuiZYAltb1bo+gdvyjj5X39w2/he4nV8J2us83zKJUwmHYZy61PGg3ycwlHxyi+Q3eYR/dLlR3mA2uko8+Svd5SwNebx9skjtYFLLcYYJ9CpIYZJAok7aQl/QAYqjE3uhW2r9sG92in7Dd5tAot5MeI3EEhtX7Saj8ECKE0WVbaaWOqg+iZZtor86OpTZ+wAwZxzTbSoOPTEhUlJtoUTR/Mz72v2VJ1Uf8rKZJi/zPhFjYKgtxNn8rVmCYqFXhWWjYLEP0fbWENoXx+yPlF8C+H2N5r0f3CCKgq/RPAG6ATdurOAvQX90DHagh/kE4jnU1zHn2+A/s7vqp/PXlH9feBfwJPRGhLEMDWni2OFAjfAFdQJHQfe52BP7l9zGMx+kH+gTCeFdeoE/+X1/jAPsVQXYGr89jHc0UF2s4QI7HIC1cGJvIRXaBUB3yw7uotyZlxa6/RF89me9oklKmcdk8lk3StWsnDvcagoe8DzP2QC5cmDACPQB9mIkVxbbYcLYZ8mlZtUueEMlFH8JNbm9BQgNgcBpm0UiMWBK7ADJoTnA2VMwfh3KYwMNrcUg1QEbYECaa3oKCirdApgYptacR4Zfgfo53M9WOcXaYljW7ZKXSsCaEZaphpma2dxpJ0pPJv0+SBT+Pyspd8qUtMSKFiDGKszPYtIpuUYOQUX0AYg8RC8h07Nl90bsa2GDnk7J611+Ezb3bK88selwEjHPulCdFpYvW1TjY+dgMP+83FlI76bGJ5laDCjGGCLiF96E8UWpkprQk1UYH2jWbA1Szsppf/23b8HgUmHOvs1OqERBDfU6gd1qlORwv8DedzmmluzQRrAGjVGpwcFm+xXaG6iqBWhklhp50kIi0htNsSegCCKM+CXyc9iFTwXNnaUlgTWJHSovqNt1rbn6RnzdNkyjBKT0K4j7N4Sq3IQ3ziAmrmepxpwVCHG7Mixtk4JWkPA8MktNNCKRLcGzIx66qAcwXacaGT6KlQ3AaCM6IkfgucsCempRlsSA99j6Ze9OG9dhtpIiwWuJcItdTqSdSMtpO/R6CP+GVSYR88CQBaPkua2NRGYw1DBBw2Wni33Vt1gXSWp6iEILN47Jsl3ymSmjrFuyxhvBWFuE1phjXG8FRhybzd87WlkagOKJ5bk1h2+ypUMzdXe3M4Qbylq+Hb8FdDaT2NMj4O1kPujXoAAq4rwqmOHlXhBEbejALim6Hu1Dh5kiQ0j0YWiMIY3jICaYnlALwwt3Zj0AqYuVcZhy5mtTYFRNDADQivegyzydin+O49Ih51a/d4abWkwS+qxqZQHUqDVdvmkPYK4HrTFbHgERAiePWi0B1RVT8drJeSfle5jTqQqbC0rxT/k5P5bBW8+eKkLLS4AiGOp1pI3NGQ8yBZnANEk/6/tOw2VrZDWHQ0kOKDYL1DalUdG/bIjR1tsNxjxrREOdMwKKs2iVBq3WWn89qurWIsDr4AmhVyK3gHPa6mwi8k0g12aShCVIqGgAaqUDdV9GNW2ETPHUUHHaKkZkKGTI9zsRIwnQakYyW6gBYhLY0r4VV6zxPGLahiBGsKFCg6BBSp1FcAjCAbmlioHi/7jZxaBmTMu/mXG+kYS25TWTpF6ivExBnkwkIuq4AHTe2xBDbySJHhZddgz3yjDLikMydsrcE2E3tNaKHk1/XUEbS5/hYK+EH1mGLORX1erGCRj3o7HIaiSyfSXoG+KbFa57FdgaWkSVpJ1Qb9HICa7GUJBGLyxk0/MYpAkNFXdAUOuQlFV3ZvktUsDzDmv0FittG0qdNoNWzXXOd6Cgb7YMDj5qCpnHgyf+X2exdty7NF+XvdO+IpNPRcI90pphlgtJCmHlUgYPXrRXdWhoMmDoyoWzOehXLTufiff+bJdl41xoa+389InKYNxLdb+SMAiSCuRPtqaK7tVHAvH503XJHX0sg5c8HVBI7tMJdxiJUdWapkm5jXhjrkxMHapWxYVo10GUEGFDnj8aQk0WcuTCS5ns0QHhCBWmDUurUyYpuhyGL/jTwBz53UoG2cSWmfRkihCvZJkWXtkGcR4Q7eTf3Ue7VllvlEtjFyO7cFoI7ZUESIRec6T8HkutVM9iViRghEWd0lhJTVZ3JCwPTIM9VtN9AbpQUHblNQMVKyFo6JqjvcRoJ0ALQnwp0rYArpdtMXn65dh5D48SQACOdCGANN6mrZwfLUd4LrOA8EZ51zADiiGnCLWfPo1uimLO0dtk5WQGdGm+Bl1zbslA9Dq4JpbltWY3w+EAgIGSpWt26VLw283KwgUdrgbZtOXZkO58Lih6nSjjW8xLjdOhLPbdd1l2XEi9DMtJVUtRTSEcvxfcpMI9XU/HcUV5oQ8Wfw29wzbI5QV7dJKzSJXHjrTiOaOrKxkuyzyFdbOh85mEPwN+y7dE6DlhXja+cM5EFo1tSRpmepHjFenYfKSZD0o2RIojmCj/F29OKaPGd6sAAbCEyp3gsbMPmG0mbpOgegIh4BOVUYF+wQlogB7Su4uevosuhFqoXAsn19WNUbOA6X/DjgAzrvdy+loG9fdDW4BTHmdMJWh65HOlGc8m+CBnm2QZISZpaaYBS8IHPytrEb/l0oZsYrhoyN/kQjkgeAwCLwNtFw9BkoKqAC4lOs5wiVLU0k8CZz4cIBj4HYDsaSPyWRzGtDZuiyktC47Zdk8dyvR8M7CIrJLlwBCn43uvQHfru3ezmK5bKTiFKA6F1iORj0pe9cW00oAlRAaBbNoyuKdma59sBc982WkITmwajX0W6oQcVt7C9qDpYvlwNx65Jx5cwMK9BG6kLrAr992grpnAz9TZ87sh0aXiw++p7sTunrZapKWxq2+f2aVtF89nOPgP+9L9lridDBCLuBbCqrA/eDsCE6pCVZeS+GhL5izbJrK5WQX1mujfFoWYm2e2A32vSy5L6XOSvFKQcUQhM+2t1SINddexWrbcNg0XM3+vfArC3O8wdLZrN14hLN/CuYh3aBzk/lD+JLNXViqBTkElfXZEyIuhk8f0cdWHlpfe8iQKvuutoD/ZgVHvGpC0JzEvSGktVlWfiI5Vcv2rUt7YEGHuWEVXVmcgjLtb3UYTt/iwf1AEGLlpvah9WHJ9EjdT99uumjStXLJktTY4OFZ9ssPpsZrBzuli3S9KI9iUZeeUj0nVStOOIKlyMe3DxUn5401EZoQHQvYyWOi+BzDc42fUk7pH6UWoAzpfuj/Y4AVycI4dsQxV6Bh0bdvgpVKhxgjqGDyD5IASEFgCjqA25fDcEgrX7p8mTObC4YmTcx/dy1GQTQefOvDtbkY2PiVqTt/rFEE19TC+ImjDi3I4Cs9w8HLW29X38/kpzw6QIQS+sj8oFzMyavUjeZJ45ZwJZCxBjIcrY9KdbUcrzVGM6M2u60439Yu5cFeMtI9BL3cSZ9c2DOnNGFyUR/fCFvd+526phi/SYoTgWblCeXBYMKdoZwi1SAtxJuM3NcHFibKB4OkBXTZzyKfRHTkn5zE7saTPN61J9NJLNk7rPplGmGil7Tj40kFc0ufUVaoQcFfvIORpEtKctHB3NRLsDsBYPrlg2OzMx5ilhNZi0GxLShQeRpar5srDEloq0IkMfZFrjZwoCg/CwT8pqh0JaB35VzV6+2tn0PxPgwcpXiNq7L4kY/PnUBARikKBoNstDFGpSRLHC7ZRtX3YEwgdD5Eupc6+SHHppPih/pzctGYVMwQESWlVqXV/xAyNQDK4qa8xZmWCyE5P+y0TZvz7F4nCU3+HMeUnuVnTtfm+aJEHoHrm/JfubW3M97pM6EayIQ8dCNoxvHS/Ldm2lv1+eX35M6COvCuFnKaFDOXkd7O9QrMrgWTJLthBqxYAaR+WqBuYiJ5Ec15FyTvcjleEG1JpvDwJclbZSeIHfb2bhcJMLBjuQNySoklXD77MD9etSqeiBr78Glm9fvm3DOtyFOzMC4FyzalXY96S/96ZrX2X61C1T2FtAwP15WC8oZF9S/ktVdUTCIFE645epH+m68/Xr9v71Z4Oz7a962fFyWlZ4oadggXa1sLOCC5FrsW0um41gs4IfG2V5TGpit2tZ3aCu9hRujvq8SUYXq18mCvcSsDIFHvx6gQDosYMXvZ9Xe+uF/2ey/QcA38z/5ZDuq9+Sv//fHJnv9iXHBpAxAEDwP1f9KjTvISB39W/kLOCTwA65v4/Op49Hjol6ExCK5FdgAQ3S+PyFwcpkMvyu3iH9E1YcodzjyGr0Dh2Z4fJYjDYUREaje5rUL0AIDE94akXyEeAD+f3ETzpr0YTuvZ9k8pnmfFozIpCvNOZree4KWZ+T8bW3i4RftJSmvO9oHx0PavtKQ2aU3/TsOpOUjjwoET9frshpNXSF5/nmQm9e5fIH78xxdflXNhbBzNDygdjACNWJTD6kXd3Nk8805CPx/C3rYBwy0Ah+6IQ8NEFbQdqfkaPSwWEWR0EhWjP5pLqs5p+NLnGGD1foiLLqaEYzI4Ln7npPdgvnGW7vB/qn4JThLGvr4fLs7J8E+k8bg1xesbgi+HUxd4kuiOkLHo2zStILVPj/U6j9OzCwx/4H6wu+JogANxwmehMZE1NyB3B9m4PjANlqAlo0AngIuCuRXg+vxFh9/kqCGd+t5rRXEtVF+daRFOI2ZJ/9Tjhoh222O0zVplVOJ9UyAaqJQZsuttvCjl2sfCf22akQWy6JAUdqtl0qPOgQVZqfP7H93ZHdsrK22UGZf8RmLbZ4tkdUdtrPsrFMyEQNIhNLVS2pHVSFM3vNqVZwqHqOig1G2M2WYOM2R+zmNXtOi3atCnosoycfVNEjRj+Oduw6AyuInmIHS5VabRnOMcHdbaw5tNl26adPPqT53SOFvqzcrPw3u93sf4Ry+yXU6UBRETuf7kM338JPtvamrb48R3lVp8va0mHfqXXxZ9ej7afGglswLRgXJB2BEUZTcXT2QUO7/RkGDD9i9PHinnm5/Ts8uiKJVa/M0BRguBL8a1ub89rsPOj6FT91E5C7hnVzzRbSft+ulRHjO39i7QPyO4/YXOHz4zkJ54cB) format("woff2")}
+:root{--fond:#e6ebf1;--blanc:#fff;--encre:#14233a;--gris:#46566c;--trait:#bcc8d6;--bleu:#1d55b0;--vert:#14663a;--orange:#a04404;--rouge:#b3241a;--etat:#46566c;
+--titre:Barlow,"Arial Narrow",sans-serif;--texte:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.45 var(--texte);padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+
+.entete{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--etat);color:#fff;transition:background .4s}
+.entete h1{font:600 18px/1.2 var(--titre)}
+.mention{font-size:13px;padding:3px 8px;border:1px solid rgba(255,255,255,.75);border-radius:4px}
+.contenu{max-width:1080px;margin:0 auto}
+.panneau:focus{outline:0}
+
+/* Navigation : en bas sur telephone, a gauche sur grand ecran */
+.onglets{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;background:var(--blanc);border-top:1px solid var(--trait);padding-bottom:env(safe-area-inset-bottom)}
+.onglets button{flex:1;min-width:0;min-height:60px;padding:7px 2px 6px;border:0;border-top:3px solid transparent;background:none;color:var(--gris);font-size:12px;cursor:pointer}
+.onglets svg{display:block;width:24px;height:24px;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.onglets [aria-selected=true]{color:var(--bleu);border-top-color:var(--bleu);font-weight:600}
+.onglets button:focus-visible{outline-offset:-3px}
+
+/* Etat en direct */
+.etat{background:var(--etat);color:#fff;padding:14px 16px 24px;transition:background .4s}
+.etat .message{font:600 30px/1.1 var(--titre);min-height:33px}
+.etat .explication{min-height:47px;margin-top:4px}
+.puissance{display:flex;align-items:baseline;gap:8px;margin-top:10px;font-family:var(--titre);font-weight:600;font-variant-numeric:tabular-nums lining-nums}
+.puissance b{font-size:76px;line-height:.95;font-weight:600}
+.puissance span{font-size:28px}
+.puissance small{margin-left:auto;font:16px/1.3 var(--texte);text-align:right;white-space:pre-line}
+.reserve{position:relative;margin-top:28px}
+.barre{display:flex;gap:2px;height:44px;background:rgba(0,0,0,.28);overflow:hidden}
+.barre i{flex:none;display:flex;align-items:center;width:0;padding:0;overflow:hidden;background:#fff;color:var(--encre);font-style:normal;font-size:13px;white-space:nowrap;transition:width .5s}
+.barre i span{padding:0 7px}
+.barre i:first-child{background:#cfd9e5}
+.repere{position:absolute;top:-20px;bottom:0;border-right:2px dashed #fff;font-size:13px;line-height:1;padding-right:5px;transform:translateX(-100%);filter:drop-shadow(0 0 1px rgba(0,0,0,.9))}
+
+/* Tableau electrique */
+.bloc{padding:22px 16px}
+.bloc+.bloc,.deux+.bloc{border-top:1px solid var(--trait)}
+h2{font:600 22px/1.2 var(--titre)}
+h3{font:600 18px/1.2 var(--titre)}
+.aide{color:var(--gris);font-size:15px;margin-top:4px;max-width:62ch}
+/* Rangees de 4 disjoncteurs, chacune sur son rail */
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:172px;gap:14px 4px;margin:16px -16px 0;padding:0 16px;background:linear-gradient(#8d9bae 2px,#aebaca 2px,#aebaca 24px,#8d9bae 24px,#8d9bae 26px,transparent 26px) 0 66px/100% 186px repeat-y}
+.disj{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:10px 4px 12px;border:1px solid #8d9bae;border-radius:3px;background:#f8fafc;cursor:pointer;text-align:center}
+.disj .fente{flex:none;position:relative;width:34px;height:86px;border-radius:3px;background:#cdd6e1;box-shadow:inset 0 2px 4px rgba(20,35,58,.35)}
+.disj .levier{position:absolute;left:3px;right:3px;height:44px;top:39px;border-radius:2px;background:#5a6a80;border-bottom:4px solid #3c4a5e;transition:top .16s ease-in,background .16s}
+.disj .levier::after{content:"";position:absolute;left:7px;right:7px;top:16px;border-top:2px solid rgba(255,255,255,.65);box-shadow:0 5px 0 rgba(255,255,255,.65)}
+.disj[aria-checked=true] .levier{top:3px;background:var(--bleu);border-bottom-color:#133c80}
+.disj.coupe .levier{top:39px;background:var(--orange);border-bottom-color:#6f2f02}
+.disj b{font:600 15px/1.2 var(--titre);margin-top:9px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.disj span{font-size:13px;color:var(--gris);line-height:1.3}
+.disj .position{color:var(--encre);font-weight:600;min-height:17px}
+.disj.coupe .position{color:var(--orange)}
+
+.disj:disabled{cursor:default;opacity:1;color:inherit}
+.bascule:disabled{cursor:default}
+
+/* Ecran de verrouillage */
+.verrou{max-width:420px;margin:0 auto;padding:36px 16px}
+.verrou input[type=password]{font-size:22px;letter-spacing:.2em}
+.alerte{margin-top:12px;padding:10px 12px;border-left:4px solid var(--orange);background:var(--blanc);font-size:15px}
+
+/* Courbe */
+.lecture span+span{white-space:nowrap}
+.lecture{display:flex;justify-content:space-between;gap:8px;color:var(--gris);font-size:15px;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.courbe{display:block;width:100%;height:190px;touch-action:pan-y;cursor:crosshair}
+.courbe text{font:12px var(--texte);fill:var(--gris)}
+
+/* Listes et formulaires */
+.lignes{margin-top:12px}
+.lignes>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px solid var(--trait)}
+.lignes dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.grand{font:600 46px/1 var(--titre);margin:10px 0 8px;font-variant-numeric:tabular-nums lining-nums}
+.champ{display:block;margin-top:14px;font-weight:600;font-size:15px}
+.champ input:not([type=range]),.champ select{display:block;width:100%;min-height:46px;margin-top:5px;padding:8px 10px;border:1px solid #6f7f95;border-radius:4px;background:var(--blanc);font-weight:400;font-size:16px}
+.champ input[type=range]{display:block;width:100%;height:32px;margin-top:5px;accent-color:var(--bleu)}
+.champ output{float:right;font-variant-numeric:tabular-nums}
+.bouton{display:block;width:100%;min-height:46px;margin-top:14px;padding:10px 16px;border:1px solid var(--bleu);border-radius:4px;background:var(--bleu);color:#fff;font-weight:600;cursor:pointer}
+.bouton.second{background:none;color:var(--bleu)}
+.bouton:disabled{opacity:.5;cursor:default}
+details{margin-top:14px}
+summary{color:var(--bleu);font-weight:600;padding:8px 0;cursor:pointer}
+a{color:var(--bleu)}
+.retour-action{min-height:23px;margin-top:10px;font-size:15px}
+.ordre{margin-top:12px;border-top:1px solid var(--trait)}
+.ordre li{display:grid;grid-template-columns:30px 1fr 44px 44px;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--trait)}
+.ordre li>b{font:600 24px/1 var(--titre)}
+.ordre small{display:block;color:var(--gris);font-size:14px}
+.ordre button{height:44px;border:1px solid #6f7f95;border-radius:4px;background:var(--blanc);cursor:pointer}
+.ordre button:disabled{opacity:.3;cursor:default}
+.ordre svg{width:20px;height:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+/* Appareils : une ligne qui s'ouvre sur ses reglages */
+.appareils{margin-top:12px;border-top:1px solid var(--trait)}
+.appareils>details{margin:0;border-bottom:1px solid var(--trait)}
+.appareils summary{display:grid;grid-template-columns:1fr auto 20px;align-items:center;gap:10px;min-height:60px;padding:8px 0;color:var(--encre);font-weight:400;list-style:none}
+.appareils summary::-webkit-details-marker{display:none}
+.appareils summary::after{content:"";width:9px;height:9px;margin:-4px 5px 0;border:solid var(--bleu);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.appareils [open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.appareils summary b{display:block;font:600 18px/1.25 var(--titre)}
+.appareils summary small{display:block;color:var(--gris);font-size:14px}
+.appareils summary strong{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.appareils .marche small{color:var(--bleu);font-weight:600}
+.appareils .deleste small{color:var(--orange);font-weight:600}
+.avis{position:fixed;z-index:4;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));padding:12px 14px;border-radius:4px;background:var(--encre);color:#fff;font-size:15px}
+.avis:empty{display:none}
+.fiche{padding:2px 0 22px;max-width:560px}
+.fiche h4{margin:18px 0 0;font:600 16px/1.3 var(--titre)}
+.fiche .bouton{width:auto;min-width:0;margin-top:0}
+.choixduree{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.choixduree .bouton{padding:8px 14px}
+.choixduree input,.choixduree select{min-height:46px;padding:8px 10px;border:1px solid #6f7f95;border-radius:4px;background:var(--blanc);font-size:16px}
+.choixduree input[inputmode=numeric]{width:104px}
+.choixduree input[inputmode=decimal]{flex:1;min-width:150px}
+.choixduree label{display:flex;align-items:center;gap:6px;font-size:15px}
+.fiche .danger{margin-top:20px;border-color:var(--rouge);color:var(--rouge);background:none}
+.case{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;font-size:15px;cursor:pointer}
+.case input{width:22px;height:22px;accent-color:var(--bleu)}
+.bascule{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin-top:12px;padding:10px 0;border:0;background:none;text-align:left;font-weight:600;cursor:pointer}
+.bascule i{flex:none;position:relative;width:54px;height:30px;border-radius:15px;background:#6f7f95;transition:background .16s}
+.bascule i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:12px;background:#fff;transition:left .16s}
+.bascule[aria-checked=true] i{background:var(--bleu)}
+.bascule[aria-checked=true] i::after{left:27px}
+.journal li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--trait);font-size:15px}
+.journal time{color:var(--gris);font-variant-numeric:tabular-nums}
+.sources li{margin-top:12px;font-size:15px}
+.sources .piste{height:12px;margin-top:5px;background:#cdd6e1}
+.sources .piste i{display:block;height:100%;width:0;background:var(--bleu);transition:width .5s}
+.sources p{display:flex;justify-content:space-between;gap:12px}
+.sources b{font-variant-numeric:tabular-nums}
+
+.disj b.long{font-size:12.5px;line-height:18px;letter-spacing:-.02em}
+@media (max-width:359px){.disj b{font-size:13px;letter-spacing:-.01em}.disj span{font-size:12px}.disj{padding-left:1px;padding-right:1px}.puissance b{font-size:62px}}
+@media (min-width:820px){
+body{padding:0}
+.entete{padding:14px 28px}
+.contenu{display:grid;grid-template-columns:176px minmax(0,1fr);align-items:start}
+.onglets{position:sticky;top:0;flex-direction:column;padding:20px 0;border:0;background:none}
+.onglets button{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border:0;border-left:4px solid transparent;font-size:16px;text-align:left}
+.onglets svg{margin:0}
+.onglets [aria-selected=true]{border-left-color:var(--bleu);background:var(--blanc)}
+main{background:var(--blanc);min-height:calc(100vh - 54px)}
+.etat{padding:24px 28px 30px}
+.etat .explication{min-height:24px}
+.bloc{padding:26px 28px}
+.rail{column-gap:8px;margin-left:-28px;margin-right:-28px;padding:0 28px;grid-auto-rows:180px;background-size:100% 194px}
+.disj{padding:14px 8px}
+.disj b{font-size:15px}
+.deux{display:grid;grid-template-columns:1fr 1fr}
+.deux .bloc+.bloc{border-top:0;border-left:1px solid var(--trait)}
+.bouton{width:auto;min-width:220px}
+.avis{left:auto;right:28px;bottom:28px;max-width:420px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="entete"><h1>Superviseur Linky</h1><span class="mention" id="mention" hidden></span></header>
+<section class="verrou" id="verrou" hidden>
+<h2 id="vtitre"></h2>
+<p class="aide" id="vtexte"></p>
+<form id="vform">
+<label class="champ">Code PIN<input id="vcode" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+<label class="champ" id="vencore" hidden>Code PIN, encore une fois<input id="vcode2" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+<label class="case"><input type="checkbox" id="vrester">Rester connecté sur cet appareil</label>
+<button class="bouton" id="vvalider"></button></form>
+<p class="retour-action" id="vinfo" role="status"></p>
+</section>
+<div class="contenu" id="contenu">
+<nav class="onglets" role="tablist" aria-label="Rubriques">
+<button role="tab" id="o-direct" aria-controls="direct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg>Direct</button>
+<button role="tab" id="o-appareils" aria-controls="appareils"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.5 7a8 8 0 1 0 11 0"/></svg>Appareils</button>
+<button role="tab" id="o-cout" aria-controls="cout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6a7 7 0 1 0 0 12M3 10h10M3 14h10"/></svg>Coût</button>
+<button role="tab" id="o-climat" aria-controls="climat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"/></svg>Climat</button>
+<button role="tab" id="o-reglages" aria-controls="reglages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Réglages</button>
+</nav>
+<main>
+
+<section class="panneau" id="direct" role="tabpanel" aria-labelledby="o-direct" tabindex="-1">
+<div class="etat">
+<p class="message" id="message" role="status">Connexion…</p>
+<p class="explication" id="explication"></p>
+<p class="puissance"><b id="va">–</b><span>VA</span><small id="part"></small></p>
+<div class="reserve"><div class="barre" id="barre" aria-hidden="true"></div><span class="repere" id="repere" aria-hidden="true"></span></div>
+</div>
+<div class="deux">
+<div class="bloc"><h2>Tableau électrique</h2>
+<p class="aide" id="aidetableau"></p>
+<div class="rail" id="rail"></div></div>
+<div class="bloc"><h2>Dernières minutes</h2>
+<p class="lecture"><span id="lecture"></span><span id="pic"></span></p>
+<svg class="courbe" id="courbe" role="img" aria-label="Courbe de la puissance"></svg></div>
+</div>
+</section>
+
+<section class="panneau" id="appareils" role="tabpanel" aria-labelledby="o-appareils" tabindex="-1" hidden>
+<div class="bloc"><h2>Mes appareils</h2>
+<p class="aide" id="aideappareils"></p>
+<div class="appareils" id="fiches"></div>
+<details id="gerer"><summary>Ajouter un appareil</summary>
+<form id="ajout">
+<label class="champ">Nom<input id="anom" maxlength="16" autocomplete="off" placeholder="Lave-vaisselle"></label>
+<label class="champ">Puissance en watts, écrite sur l'étiquette<input id="ava" inputmode="numeric" autocomplete="off" placeholder="1800"></label>
+<label class="case"><input type="checkbox" id="apr" checked>La carte peut le couper</label>
+<button class="bouton" id="ajouter">Ajouter l'appareil</button></form>
+<p class="retour-action aide" id="infoajout" role="status"></p></details></div>
+<div class="bloc"><h2>Délestage</h2>
+<p class="aide" id="regle"></p>
+<button class="bascule" id="actif" role="switch" aria-checked="true"><span>Couper automatiquement les appareils</span><i></i></button>
+<h3 style="margin-top:16px">Ordre de coupure</h3>
+<ol class="ordre" id="ordre"></ol>
+<p class="aide" id="jamais" style="margin-top:12px"></p></div>
+<div class="bloc"><h2>Journal</h2>
+<ul class="journal" id="journal"></ul></div>
+<p class="avis" id="infoappareil" role="status"></p>
+</section>
+
+<section class="panneau" id="cout" role="tabpanel" aria-labelledby="o-cout" tabindex="-1" hidden>
+<div class="deux">
+<div class="bloc"><h2>Depuis l'allumage</h2>
+<p class="grand" id="euros">–</p>
+<dl class="lignes"><div><dt>Énergie consommée</dt><dd id="energie">–</dd></div><div><dt>Contrat détecté</dt><dd id="contrat">–</dd></div></dl>
+<p class="aide" style="margin-top:10px">Coût estimé, abonnement non compris.</p></div>
+<div class="bloc"><h2>Combien coûte un appareil ?</h2>
+<label class="champ">Appareil<select id="calcapp"></select></label>
+<label class="champ">Durée par jour <output id="calcduree"></output><input type="range" id="calcheures" min="0.5" max="12" step="0.5" value="2"></label>
+<p class="grand" id="calceuros">–</p>
+<p class="aide" id="calcdetail"></p></div>
+</div>
+<div class="bloc"><h2>Mon offre d'électricité</h2>
+<dl class="lignes"><div><dt id="nomoffre">–</dt><dd id="prixoffre"></dd></div><div><dt>Abonnement</dt><dd id="abo">–</dd></div></dl>
+<p class="retour-action aide" id="infooffre" role="status"></p>
+<details id="choix"><summary>Changer d'offre</summary>
+<div id="liste" hidden>
+<label class="champ">Fournisseur<select id="fournisseur"></select></label>
+<label class="champ">Offre<select id="nom"></select></label>
+<p class="aide" id="detail" style="margin-top:10px"></p>
+<button class="bouton" id="garder">Choisir cette offre</button></div>
+<p class="aide" id="sansliste" style="margin-top:12px"></p></details>
+<details><summary>Entrer mon prix à la main</summary>
+<label class="champ" id="lbase">Prix du kWh TTC, en euros<input id="prix" inputmode="decimal" autocomplete="off"></label>
+<label class="champ" id="lhp" hidden>Heures pleines TTC, en euros<input id="prixhp" inputmode="decimal" autocomplete="off"></label>
+<label class="champ" id="lhc" hidden>Heures creuses TTC, en euros<input id="prixhc" inputmode="decimal" autocomplete="off"></label>
+<label class="champ">Abonnement TTC par mois, en euros<input id="prixabo" inputmode="decimal" autocomplete="off"></label>
+<button class="bouton" id="manuel">Enregistrer mon prix</button></details>
+<button class="bouton second" id="bleu" hidden>Revenir au Tarif Bleu</button></div>
+</section>
+
+<section class="panneau" id="climat" role="tabpanel" aria-labelledby="o-climat" tabindex="-1" hidden>
+<div class="deux">
+<div class="bloc"><h2>CO₂ depuis l'allumage</h2>
+<p class="grand" id="co2">–</p>
+<p class="aide" id="trajet"></p>
+<p class="aide" id="methode" style="margin-top:14px"></p></div>
+<div class="bloc"><h2>D'où il vient en ce moment</h2>
+<p class="aide" id="co2h"></p>
+<ul class="sources" id="sources"></ul></div>
+</div>
+</section>
+
+<section class="panneau" id="reglages" role="tabpanel" aria-labelledby="o-reglages" tabindex="-1" hidden>
+<div class="bloc" id="blocwifi"><h2>Wi-Fi de la maison</h2>
+<p class="aide" id="maison" role="status"></p>
+<form id="relier" hidden>
+<label class="champ">Nom du réseau (2,4 GHz)<input id="ssid" maxlength="32" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></label>
+<label class="champ">Mot de passe<input id="code" type="password" maxlength="63" autocomplete="off"></label>
+<button class="bouton" id="connecter">Relier la carte</button></form></div>
+<div class="bloc"><h2 id="titredistant">Accès à distance</h2>
+<p class="aide" id="etatdistant" role="status"></p>
+<form id="distant" hidden>
+<label class="champ">Adresse du serveur<input id="dadresse" maxlength="120" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="abcd1234.ala.eu-central-1.emqxsl.com"></label>
+<label class="champ"><span id="dcompte">Nom d'utilisateur</span><input id="dutilisateur" maxlength="60" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username"></label>
+<label class="champ">Mot de passe<input id="dcode" type="password" maxlength="60" autocomplete="off"></label>
+<label class="case" id="dgarder"><input type="checkbox" id="drester">Rester connecté sur cet appareil</label>
+<button class="bouton" id="dvalider">Se connecter</button></form>
+<button class="bouton second" id="darreter" hidden></button></div>
+<div class="bloc" id="blocprotection"><h2>Protection</h2>
+<p class="aide">Sans le code PIN, personne ne peut voir tes mesures ni commander la carte.</p>
+<p class="alerte" id="motpublic" hidden>Le Wi-Fi de la carte utilise encore le mot de passe d'exemple, visible sur GitHub. Change-le maintenant.</p>
+<details id="dwifi"><summary>Changer le mot de passe du Wi-Fi de la carte</summary>
+<form id="fwifi"><label class="champ">Nouveau mot de passe, 10 caractères minimum<input id="pwifi" type="password" maxlength="63" autocomplete="off"></label>
+<button class="bouton">Changer le mot de passe</button></form></details>
+<details><summary>Changer le code PIN</summary>
+<form id="fpin"><label class="champ">Code actuel<input id="pancien" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+<label class="champ">Nouveau code, 6 à 12 chiffres<input id="pnouveau" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+<button class="bouton">Changer le code</button></form></details>
+<details><summary>Effacer toutes mes données</summary>
+<p class="aide">La carte oublie tout : Wi-Fi, accès à distance, offre, appareils et code PIN.</p>
+<form id="feffacer"><label class="champ">Code PIN, pour confirmer<input id="peffacer" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+<button class="bouton">Tout effacer</button></form></details>
+<p class="retour-action" id="infoprotection" role="status"></p>
+<button class="bouton second" id="verrouiller">Verrouiller cet appareil</button></div>
+<div class="bloc"><h2>État de la lecture</h2>
+<dl class="lignes"><div><dt>Source des mesures</dt><dd id="origine">–</dd></div><div><dt>Lignes abîmées rejetées</dt><dd id="erreurs">–</dd></div><div><dt>Carte allumée depuis</dt><dd id="allumee">–</dd></div><div><dt>Dernier démarrage</dt><dd id="depart">–</dd></div><div id="lreconnexions"><dt>Reconnexions au serveur</dt><dd id="reconnexions">–</dd></div></dl></div>
+<div class="bloc"><h2>Le projet</h2>
+<p class="aide">Un ESP32 lit les trames du compteur Linky, surveille la puissance et peut couper les appareils les moins urgents avant que le compteur ne disjoncte. Prototype en cours, testé avec des trames simulées.</p>
+<p style="margin-top:10px"><a href="https://github.com/mufita/superviseur-linky">Voir le code et le schéma sur GitHub</a></p></div>
+</section>
+</main>
+</div>
+<script>
+// Trois facons d'obtenir les mesures :
+//   CARTE   : la page est servie par la carte, en http
+//   DISTANT : le site en https lit les mesures sur un serveur MQTT, en lecture seule
+//   DEMO    : le site en https simule lui-meme une carte
+const CARTE = location.protocol === "http:";
+const lireAcces = () => { try { return JSON.parse(sessionStorage.getItem("acces") || localStorage.getItem("acces")); } catch (e) { return null; } };
+const acces = CARTE ? null : lireAcces();
+const DISTANT = !!(acces && acces.adresse), DEMO = !CARTE && !DISTANT;
+const $ = id => document.getElementById(id);
+const nb = (n, d = 0) => n.toLocaleString("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const euro = "\u00a0€";
+const ecrire = (id, texte) => { if ($(id).textContent !== texte) $(id).textContent = texte; };
+const creer = (balise, texte, classe) => { const e = document.createElement(balise); if (texte != null) e.textContent = texte; if (classe) e.className = classe; return e; };
+const jour = t => t ? t.split("-").reverse().join("/") : "";
+const duree = s => s < 60 ? s + "\u00a0s" : s < 3600 ? Math.floor(s / 60) + "\u00a0min" : Math.floor(s / 3600) + "\u00a0h";
+const lirePrix = id => { const p = parseFloat($(id).value.replace(",", ".")); return p > 0 ? p : 0; };
+
+// Session ouverte avec le code PIN. L'en-tete X-Session empeche aussi un autre site
+// d'envoyer des ordres a la carte : le navigateur ne le laisse pas ajouter cet en-tete.
+let session = "";
+if (CARTE) try { session = sessionStorage.getItem("session") || localStorage.getItem("session") || ""; } catch (e) {}
+const garderSession = (valeur, rester) => {
+  session = valeur;
+  try { sessionStorage.removeItem("session"); localStorage.removeItem("session"); if (valeur) (rester ? localStorage : sessionStorage).setItem("session", valeur); } catch (e) {}
+};
+let verrouille = false;
+
+let d = null;             // dernieres donnees recues
+let offres = null, chargement = false, listeAffichee = "";
+let message = "", echecs = 0;
+
+/* ---------- Carte simulee, pour la demonstration en ligne ---------- */
+// Meme logique de delestage que gererDelestage() dans le programme de la carte.
+const MAX_APPAREILS = 8;
+const demo = {
+  app: [["Chauffe-eau", 2000, 1, 0], ["Lave-linge", 1800, 1, 0], ["Chauffage", 1500, 1, 1], ["Four", 2200, 0, 0]].map(([nom, va, pr, on]) => ({nom, va, vraie: va, pr, on, coupe: 0, m: on, reste: 0, debut: -1, fin: -1, prise: "", ok: 0, w: -1, wh: 0})),
+  ordre: [0, 1, 2], actif: 1, points: [], journal: [], wh: 0, pic: 0, va: 0, max: 6000,
+  debut: Date.now(), coupure: 0, calme: 0, minute: -1, avant: Date.now(), apprend: [-1, 0], essai: null, offre: {nom: "", base: 0, hp: 0, hc: 0, abo: 0},
+  noter(i, type) { this.journal.unshift([Date.now(), this.app[i].nom, type]); this.journal.length = Math.min(this.journal.length, 8); },
+  // m = 1 : l'appareil est compte dans la derniere mesure
+  peser() {
+    this.app.forEach(a => { a.m = a.on && !a.coupe ? 1 : 0; });
+    this.va = 300 + Math.floor(Math.random() * 80) + this.app.reduce((s, a) => s + a.m * a.vraie, 0);
+    this.app.forEach(a => { a.ok = a.prise ? 1 : 0; a.w = !a.ok ? -1 : a.m ? a.vraie + Math.floor(Math.random() * 17) - 8 : 0; if (a.w > a.va * 1.05) a.va = Math.round(a.w / 10) * 10; });
+  },
+  basculer(i, on, type) { const a = this.app[i]; a.on = on; a.coupe = 0; if (!on) a.reste = 0; this.noter(i, type); },
+  heure() { const h = new Date(); return h.getHours() * 60 + h.getMinutes(); },
+  // Minuteurs et programmes, comme gererMinuteurs() et gererProgrammes() sur la carte
+  planifier() {
+    const t = Date.now(), passe = (t - this.avant) / 1000, m = this.heure(); this.avant = t;
+    this.app.forEach((a, i) => { if (a.reste > 0 && a.on && !a.coupe && (a.reste -= passe) <= 0) this.basculer(i, 0, 5); });
+    if (this.minute >= 0 && m !== this.minute) this.app.forEach((a, i) => {
+      if (a.debut === m && !a.on) this.basculer(i, 1, 6); else if (a.debut >= 0 && a.fin === m && a.on) this.basculer(i, 0, 7);
+    });
+    this.minute = m;
+  },
+  apprendre() {
+    const e = this.essai; if (!e) return;
+    const fin = etape => { this.apprend = [e.i, etape]; this.essai = null; }, a = this.app[e.i];
+    if (Date.now() - e.debut > 90000 || (this.apprend[1] === 2 && a.coupe)) return fin(4);
+    if (this.apprend[1] === 1) {
+      e.base.push(this.va); if (e.base.length < 5) return;
+      e.base = e.base.slice(2).reduce((s, v) => s + v) / 3; this.apprend = [e.i, 2]; this.basculer(e.i, 1, 2); return;
+    }
+    const saut = this.va - e.base;
+    if (saut < 50 || (e.sauts.length && Math.abs(saut - e.sauts[e.sauts.length - 1]) > Math.max(100, saut / 10))) e.sauts = [];
+    if (saut >= 50) e.sauts.push(saut);
+    if (e.sauts.length < 3) return;
+    a.va = Math.round(e.sauts.reduce((s, v) => s + v) / 30) * 10; fin(3);
+  },
+  mesurer() {
+    this.planifier();
+    this.peser();
+    this.app.forEach(a => { a.wh += (a.ok ? a.w : a.m * a.va) * 2 / 3600; });
+    this.apprendre();
+    this.wh += this.va * 2 / 3600; this.pic = Math.max(this.pic, this.va);
+    this.points.push(this.va); if (this.points.length > 150) this.points.shift();
+    this.delester();
+  },
+  delester() {
+    const t = Date.now();
+    if (!this.actif) return;
+    if (this.va >= 0.9 * this.max) {
+      this.calme = 0;
+      if (t - this.coupure < 5000) return;
+      const i = this.ordre.find(i => this.app[i].on && !this.app[i].coupe);
+      if (i !== undefined) { this.app[i].coupe = 1; this.coupure = t; this.noter(i, 0); }
+      return;
+    }
+    const i = this.candidat();
+    if (i === undefined) { this.calme = 0; return; }
+    if (!this.calme) this.calme = t;
+    else if (t - this.calme >= 20000) { this.app[i].coupe = 0; this.calme = 0; this.noter(i, 1); }
+  },
+  candidat() { return [...this.ordre].reverse().find(i => this.app[i].on && this.app[i].coupe && this.va + this.app[i].va <= 0.75 * this.max); },
+  recevoir(chemin, v) {
+    if (chemin === "/appareil") { this.basculer(+v.i, +v.on, +v.on ? 2 : 3); this.peser(); }
+    if (chemin === "/minuteur") { this.app[v.i].reste = v.minutes * 60; this.basculer(v.i, 1, 4); this.peser(); }
+    if (chemin === "/programme") { const a = this.app[v.i]; a.debut = +v.debut; a.fin = a.debut >= 0 ? +v.fin : -1; }
+    if (chemin === "/prise") { const a = this.app[v.i]; if (a.on) this.basculer(v.i, 0, 3); a.prise = v.adresse; this.peser(); }
+    if (chemin === "/apprendre") { if (this.app[v.i].on) this.basculer(v.i, 0, 3); this.apprend = [v.i, 1]; this.essai = {i: v.i, base: [], sauts: [], debut: Date.now()}; }
+    if (chemin === "/ordre") this.ordre = v.ordre.split(",").map(Number);
+    if (chemin === "/ajouter") {
+      this.app.push({nom: v.nom, va: +v.va, vraie: Math.round(v.va * 0.88), pr: +v.pr, on: 0, coupe: 0, m: 0, reste: 0, debut: -1, fin: -1, prise: "", ok: 0, w: -1, wh: 0});
+      if (+v.pr) this.ordre.push(this.app.length - 1);
+    }
+    if (chemin === "/retirer") {
+      this.app.splice(v.i, 1); this.essai = null; this.apprend = [-1, 0];
+      this.ordre = this.ordre.filter(i => i !== v.i).map(i => i > v.i ? i - 1 : i);
+      this.peser();
+    }
+    if (chemin === "/delestage") { this.actif = +v.actif; this.calme = 0; if (!this.actif) this.app.forEach(a => { a.coupe = 0; }); }
+    if (chemin === "/offre") this.offre = {nom: v.nom, base: +v.base, hp: +v.hp, hc: +v.hc, abo: +v.abo};
+  },
+  donnees() {
+    const t = Date.now();
+    return {simulation: 1, va: this.va, max: this.max, orange: 0.75, rouge: 0.9, contrat: "B", date: "décembre 2026", tbase: 0.2001, thp: 0.2142, thc: 0.1589,
+      ehp: 0, ehc: 0, co2kwh: 51.9, co2km: 142, pic: this.pic, energie: this.wh, age: 0, duree: (this.points.length - 1) * 2, erreurs: 0, points: this.points,
+      liaison: 0, adresse: "", offre: this.offre, source: "offres.json", delestage: this.actif, retour: this.calme ? Math.max(0, Math.ceil((20000 - t + this.calme) / 1000)) : -1,
+      delai: 20, heure: this.heure(), periode: -1, apprendre: this.apprend, allumee: Math.floor((t - this.debut) / 1000), depart: 1, reconnexions: 0, appareils: this.app, ordre: this.ordre, journal: this.journal.map(([q, i, type]) => [Math.floor((t - q) / 1000), i, type])};
+  }
+};
+
+/* ---------- Lecture a distance : petit client MQTT 3.1.1 sur WebSocket ---------- */
+const distant = {
+  etat: "connexion", carte: null, recu: null, quand: 0, essais: 0, ws: null, ping: 0, signe: 0, plein: 0, vite: null, pause: 0, tampon: new Uint8Array(0),
+  // Un texte MQTT : 2 octets de longueur, puis le texte en UTF-8
+  texte(t) { const o = new TextEncoder().encode(t); return [o.length >> 8, o.length & 255, ...o]; },
+  // Un paquet MQTT : type, longueur sur 1 a 4 octets, contenu
+  paquet(type, contenu) {
+    const l = []; let n = contenu.length;
+    do { let o = n % 128; n = Math.floor(n / 128); if (n) o |= 128; l.push(o); } while (n);
+    return new Uint8Array([type, ...l, ...contenu]);
+  },
+  connecter() {
+    clearInterval(this.ping); this.tampon = new Uint8Array(0);
+    let ws;
+    try { ws = this.ws = new WebSocket("wss://" + acces.adresse + ":8084/mqtt", "mqtt"); } catch (e) { this.etat = "adresse"; return; }
+    ws.binaryType = "arraybuffer";
+    ws.onopen = () => {
+      const id = "site-" + Math.random().toString(36).slice(2, 12);
+      ws.send(this.paquet(0x10, [...this.texte("MQTT"), 4, 0xC2, 0, 60, ...this.texte(id), ...this.texte(acces.utilisateur), ...this.texte(acces.code)]));
+    };
+    ws.onmessage = e => { if (ws === this.ws) this.recevoir(new Uint8Array(e.data)); };
+    ws.onclose = () => {
+      if (ws !== this.ws) return;
+      clearInterval(this.ping); this.ws = null;
+      if (this.etat === "refus" || this.etat === "droits" || document.hidden) return;
+      this.etat = this.essais++ < 2 ? "connexion" : "injoignable";
+      setTimeout(() => { if (!this.ws && !document.hidden) this.connecter(); }, Math.min(30000, 1000 * 2 ** this.essais));
+    };
+  },
+  reprendre() { this.arreter(); this.etat = "connexion"; this.essais = 0; this.connecter(); },
+  // Page cachee : on reste connecte 2 minutes, puis on coupe pour economiser le quota gratuit
+  cacher(cachee) {
+    clearTimeout(this.pause);
+    if (cachee) this.pause = setTimeout(() => this.arreter(), 120000);
+    else if (this.etat !== "refus" && this.etat !== "droits" && (!this.ws || Date.now() - this.signe > 25000)) this.reprendre();
+  },
+  arreter() { const ws = this.ws; this.ws = null; clearInterval(this.ping); if (ws) ws.close(); },
+  recevoir(octets) {
+    this.signe = Date.now();
+    const t = new Uint8Array(this.tampon.length + octets.length); t.set(this.tampon); t.set(octets, this.tampon.length); this.tampon = t;
+    while (this.tampon.length > 1) {
+      let i = 1, taille = 0, poids = 1, o;
+      do { if (i >= this.tampon.length) return; o = this.tampon[i++]; taille += (o & 127) * poids; poids *= 128; } while (o & 128);
+      if (this.tampon.length < i + taille) return;
+      const type = this.tampon[0], contenu = this.tampon.slice(i, i + taille);
+      this.tampon = this.tampon.slice(i + taille);
+      this.traiter(type, contenu);
+    }
+  },
+  traiter(type, c) {
+    if (type === 0x20) {                                   // reponse a la connexion
+      if (c[1]) { this.etat = "refus"; this.ws.close(); return; }
+      this.etat = "connecte"; this.essais = 0;
+      this.ws.send(this.paquet(0x82, [0, 1, ...this.texte("linky/#"), 0]));
+      clearInterval(this.ping);
+      // Un signal toutes les 20 s. Sans reponse, la connexion est morte : on la refait.
+      this.ping = setInterval(() => {
+        if (Date.now() - this.signe > 45000) this.reprendre(); else if (this.ws && this.ws.readyState === 1) this.ws.send(new Uint8Array([0xC0, 0]));
+      }, 20000);
+    } else if (type === 0x90 && c[2] & 128) { this.etat = "droits"; this.ws.close(); }   // abonnement refuse
+    else if (type >> 4 === 3) {                            // un message publie par la carte
+      const l = c[0] * 256 + c[1], sujet = new TextDecoder().decode(c.slice(2, 2 + l));
+      const texte = new TextDecoder().decode(c.slice(2 + l + (type & 6 ? 2 : 0)));
+      if (sujet === "linky/etat") this.carte = texte === "1";
+      if (sujet === "linky/direct" && !texte) this.recu = null;                    // acces a distance arrete
+      else if (sujet === "linky/direct") try {                                      // etat complet
+        const j = JSON.parse(texte);
+        if (Array.isArray(j.appareils) && Array.isArray(j.points)) {
+          this.recu = j; this.vite = null; this.plein = this.quand = Date.now(); if (!(type & 1)) this.carte = true;
+          afficherDistant();
+        }
+      } catch (e) {}
+      if (sujet === "linky/vite" && this.recu) try {                                // derniere puissance
+        const j = JSON.parse(texte);
+        if (typeof j.va === "number") { this.vite = j; this.quand = Date.now(); this.carte = true; afficherDistant(); }
+      } catch (e) {}
+    }
+  },
+  // Le dernier etat complet, mis a jour avec la derniere puissance et le temps qui passe
+  donnees() {
+    const t = Date.now(), age = Math.floor((t - this.quand) / 1000), passe = Math.floor((t - this.plein) / 1000), r = this.recu, v = this.vite;
+    if (!r || this.carte === false || age >= 90) return null;
+    const j = {...r, attente: age, liaison: 0, adresse: "", source: "offres.json", allumee: r.allumee + passe};
+    if (v) Object.assign(j, {va: v.va, energie: v.e, ehp: v.hp, ehc: v.hc, pic: v.p});
+    const retour = v ? v.r : r.retour;
+    j.retour = retour >= 0 ? Math.max(0, retour - age) : -1;
+    j.appareils = r.appareils.map((a, i) => ({...a, reste: a.reste && a.on && !a.coupe ? Math.max(1, a.reste - passe) : a.reste, w: v && Array.isArray(v.w) && v.w.length === r.appareils.length ? v.w[i] : a.w}));
+    j.journal = r.journal.map(([q, nom, type]) => [q + passe, nom, type]);
+    j.points = this.courbe; j.duree = this.temps;
+    return j;
+  },
+  // La courbe avance toutes les 2 secondes, meme entre deux messages
+  courbe: [], temps: 0, base: null,
+  avancer() {
+    if (!this.recu) return;
+    if (this.base !== this.recu) { this.base = this.recu; this.courbe = [...this.recu.points]; this.temps = this.recu.duree; return; }
+    if (this.carte === false || Date.now() - this.quand > 30000) return;
+    this.courbe.push((this.vite || this.recu).va); this.temps += 2;
+    if (this.courbe.length > 150) { this.courbe.shift(); this.temps = Math.max(0, this.temps - 2); }
+  },
+  explication() {
+    return this.etat === "refus" ? ["Accès refusé", "Vérifie le nom d'utilisateur et le mot de passe dans Réglages."]
+      : this.etat === "droits" ? ["Lecture interdite", "Ce compte n'a pas le droit de lire linky/#. Vérifie les autorisations sur le serveur."]
+      : this.etat === "adresse" ? ["Adresse incorrecte", "Vérifie l'adresse du serveur dans Réglages."]
+      : this.etat === "injoignable" ? ["Serveur injoignable", "Vérifie l'adresse dans Réglages et ta connexion Internet."]
+      : this.etat === "connexion" ? ["Connexion au serveur…", ""]
+      : this.carte === false ? ["Carte hors ligne", "Elle est éteinte, ou elle n'a plus Internet."]
+      : ["En attente de la carte…", "Dès qu'elle est en ligne, les mesures arrivent en quelques secondes."];
+  }
+};
+
+/* ---------- Echanges avec la carte ---------- */
+const poster = async (chemin, valeurs) => {
+  if (DISTANT) throw "lecture seule";
+  if (DEMO) { demo.recevoir(chemin, valeurs); return; }
+  const r = await fetch(chemin, {method: "POST", headers: {"X-Session": session || "-"}, body: new URLSearchParams(valeurs)});
+  if (r.status === 401) verrouiller();
+  if (!r.ok) throw r.status;
+};
+const lire = async () => {
+  if (DEMO) return demo.donnees();
+  const arret = new AbortController(), minuteur = setTimeout(() => arret.abort(), 4000);
+  try {
+    const r = await fetch("/donnees", {cache: "no-store", signal: arret.signal, headers: {"X-Session": session || "-"}});
+    if (r.status === 401) throw 401;
+    if (!r.ok) throw r.status;
+    return await r.json();
+  } finally { clearTimeout(minuteur); }
+};
+// Affiche tout de suite ce qui arrive. Une courte coupure garde la derniere mesure a l'ecran, avec son age.
+const afficherDistant = () => {
+  if (distant.base !== distant.recu) distant.avancer();
+  const recu = distant.donnees();
+  if (recu) afficher(recu); else sansMesure(...distant.explication());
+  if (recu && recu.attente > 20) ecrire("mention", "Mesure d'il y a " + duree(recu.attente));
+  montrerDistant();
+};
+const actualiser = async () => {
+  if (DISTANT) { distant.avancer(); afficherDistant(); return; }
+  try { const recu = await lire(); echecs = 0; afficher(recu); }
+  catch (e) { if (e === 401) verrouiller(); else if (++echecs >= 2) sansMesure("Connexion perdue", "Vérifie que ton téléphone est sur le même Wi-Fi que la carte."); }
+};
+const commander = async (chemin, valeurs) => {
+  try { await poster(chemin, valeurs); await actualiser(); return true; } catch (e) { return false; }
+};
+
+/* ---------- Code PIN ---------- */
+let creation = false;
+const demander = (chemin, valeurs) => fetch(chemin, {method: "POST", headers: {"X-Session": session || "-"}, body: new URLSearchParams(valeurs)});
+const attendre = s => "Trop d'essais. Réessaie dans " + (s < 90 ? s + "\u00a0secondes." : Math.ceil(s / 60) + "\u00a0minutes.");
+const verrouiller = async () => {
+  if (verrouille) return;
+  verrouille = true; garderSession("");
+  if (d) { location.reload(); return; }           // recharge la page : plus aucune mesure a l'ecran
+  $("contenu").hidden = true; $("verrou").hidden = false;
+  let a = {pin: 1, ici: 0};
+  try { a = await (await fetch("/acces", {cache: "no-store"})).json(); } catch (e) {}
+  creation = !a.pin;
+  ecrire("vtitre", creation ? "Crée ton code PIN" : "Entre ton code PIN");
+  ecrire("vtexte", !creation ? "Il protège tes mesures et tes appareils." : a.ici ? "6 à 12 chiffres. Il sera demandé sur chaque appareil. Évite une date de naissance."
+    : "Aucun code n'est encore créé. Connecte-toi au Wi-Fi de la carte, puis ouvre http://192.168.4.1 pour le créer.");
+  $("vform").hidden = creation && !a.ici; $("vencore").hidden = !creation;
+  ecrire("vvalider", creation ? "Créer le code" : "Déverrouiller");
+  if (!$("vform").hidden) $("vcode").focus();
+};
+$("vform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const code = $("vcode").value;
+  if (!/^\d{6,12}$/.test(code)) { ecrire("vinfo", "Le code a 6 à 12 chiffres."); $("vcode").focus(); return; }
+  if (creation && code !== $("vcode2").value) { ecrire("vinfo", "Les deux codes sont différents."); $("vcode2").focus(); return; }
+  $("vvalider").disabled = true;
+  try {
+    const r = await demander(creation ? "/code" : "/connexion", creation ? {nouveau: code} : {code}), j = await r.json().catch(() => ({}));
+    if (r.ok) { garderSession(j.session, $("vrester").checked); location.reload(); return; }
+    ecrire("vinfo", r.status === 429 ? attendre(j.attente) : creation ? "Ce code est trop simple. Choisis-en un autre." : "Code incorrect." + (j.reste ? " Encore " + j.reste + (j.reste > 1 ? " essais." : " essai.") : ""));
+    $("vcode").value = $("vcode2").value = ""; $("vcode").focus();
+  } catch (err) { ecrire("vinfo", "La carte ne répond pas. Vérifie le Wi-Fi."); }
+  $("vvalider").disabled = false;
+});
+const direProtection = t => ecrire("infoprotection", t);
+$("verrouiller").addEventListener("click", async () => { try { await demander("/deconnexion", {}); } catch (e) {} verrouiller(); });
+$("fpin").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!/^\d{6,12}$/.test($("pnouveau").value)) { direProtection("Le nouveau code a 6 à 12 chiffres."); return; }
+  try {
+    const r = await demander("/code", {ancien: $("pancien").value, nouveau: $("pnouveau").value}), j = await r.json().catch(() => ({}));
+    if (r.ok) { garderSession(j.session, false); direProtection("Code changé. Les autres appareils devront l'entrer."); }
+    else direProtection(r.status === 429 ? attendre(j.attente) : r.status === 400 ? "Ce code est trop simple. Choisis-en un autre." : "Code actuel incorrect.");
+  } catch (err) { direProtection("La carte ne répond pas. Réessaie."); }
+  $("pancien").value = $("pnouveau").value = "";
+});
+$("fwifi").addEventListener("submit", async e => {
+  e.preventDefault();
+  if ($("pwifi").value.length < 10) { direProtection("Le mot de passe doit avoir 10 caractères minimum."); return; }
+  try { await poster("/motdepasse", {nouveau: $("pwifi").value}); $("pwifi").value = ""; direProtection("Mot de passe changé. Si tu es sur le Wi-Fi de la carte, reconnecte-toi avec le nouveau."); }
+  catch (err) { direProtection("Changement refusé. Utilise des lettres sans accent, des chiffres et des signes."); }
+});
+$("feffacer").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    const r = await demander("/effacer", {code: $("peffacer").value}), j = await r.json().catch(() => ({}));
+    direProtection(r.ok ? "Tout est effacé. La carte redémarre." : r.status === 429 ? attendre(j.attente) : "Code incorrect. Rien n'a été effacé.");
+    if (r.ok) try { verrouille = true; garderSession(""); localStorage.removeItem("offres"); } catch (err) {}
+  } catch (err) { direProtection("La carte ne répond pas. Réessaie."); }
+  $("peffacer").value = "";
+});
+
+/* ---------- Onglets ---------- */
+const onglets = [...document.querySelectorAll("[role=tab]")];
+const ouvrir = (nom, memoriser) => {
+  const choisi = onglets.find(o => o.id === "o-" + nom) || onglets[0];
+  onglets.forEach(o => {
+    const actif = o === choisi;
+    o.setAttribute("aria-selected", actif); o.tabIndex = actif ? 0 : -1;
+    $(o.id.slice(2)).hidden = !actif;
+  });
+  if (memoriser) { history.replaceState(null, "", "#" + choisi.id.slice(2)); scrollTo(0, 0); }
+  if (d) dessiner();
+};
+onglets.forEach((o, i) => {
+  o.addEventListener("click", () => ouvrir(o.id.slice(2), true));
+  o.addEventListener("keydown", e => {
+    const pas = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key];
+    if (!pas) return;
+    e.preventDefault();
+    const suivant = onglets[(i + pas + onglets.length) % onglets.length];
+    ouvrir(suivant.id.slice(2), true); suivant.focus();
+  });
+});
+addEventListener("hashchange", () => ouvrir(location.hash.slice(1)));
+
+/* ---------- Direct ---------- */
+const COULEURS = {vert: "var(--vert)", orange: "var(--orange)", rouge: "var(--rouge)", gris: "var(--gris)"};
+const etat = (couleur, titre, texte) => {
+  document.documentElement.style.setProperty("--etat", COULEURS[couleur]);
+  ecrire("message", titre); ecrire("explication", texte);
+};
+const sansMesure = (titre, texte) => {
+  etat("gris", titre, texte); ecrire("va", "–"); ecrire("part", "");
+  $("barre").replaceChildren(); $("repere").hidden = true;
+};
+const enMarche = a => a.on && !a.coupe;
+const sources = () => {
+  // Une prise connectee donne la vraie puissance de l'appareil. Sans prise et avec un vrai
+  // compteur, on ne la connait pas : elle reste dans "Autres usages".
+  const s = d.appareils.map((a, i) => ({nom: a.nom, va: a.ok && a.w >= 0 ? a.w : a.va, i, m: a.ok && a.w >= 0 ? a.w > 2 : d.simulation && a.m})).filter(a => a.m);
+  if (!d.simulation && !s.length) return [{nom: "Logement", va: d.va, i: -1}];
+  return [{nom: "Autres usages", i: -1, va: Math.max(0, d.va - s.reduce((t, a) => t + a.va, 0))}, ...s];
+};
+const montrerEtat = () => {
+  const part = d.max > 0 ? d.va / d.max : 0, coupes = d.appareils.filter(a => a.on && a.coupe);
+  const noms = coupes.map(a => a.nom).join(", ");
+  const attente = coupes.length ? noms + (coupes.length > 1 ? " coupés" : " coupé") + (d.retour >= 0 ? " : retour dans " + d.retour + "\u00a0s." : " : retour quand il y aura assez de place.") : "";
+  if (part >= d.rouge) etat("rouge", "Trop d'appareils en marche", d.delestage ? attente || "La carte va couper un appareil." : "Éteins un appareil, le compteur peut couper.");
+  else if (part >= d.orange) etat("orange", "Tu approches de la limite", attente || "Attends avant d'allumer un autre appareil.");
+  else etat("vert", coupes.length ? "Coupure évitée" : "Tout va bien", attente || (d.max > 0 ? "Il te reste " + nb(d.max - d.va) + "\u00a0VA avant la limite." : ""));
+  ecrire("va", nb(d.va));
+  ecrire("part", d.max > 0 ? Math.round(part * 100) + "\u00a0% de ta limite\nde " + nb(d.max) + "\u00a0VA" : "Limite inconnue");
+  const total = Math.max(d.max, d.va, 1), barre = $("barre"), liste = sources();
+  // Un bloc par appareil : on garde les elements pour que leur largeur s'anime
+  if (barre.children.length !== d.appareils.length + 1) barre.replaceChildren(...Array.from({length: d.appareils.length + 1}, () => { const i = creer("i"); i.append(creer("span")); return i; }));
+  [...barre.children].forEach((bloc, k) => {
+    const s = liste.find(x => x.i === k - 1), l = s ? s.va / total * 100 : 0;
+    bloc.style.width = l + "%"; bloc.hidden = !s;
+    bloc.firstChild.textContent = s && l * barre.clientWidth / 100 > s.nom.length * 7.4 + 14 ? s.nom : "";
+  });
+  $("repere").hidden = !(d.max > 0);
+  $("repere").style.left = d.rouge * d.max / total * 100 + "%"; ecrire("repere", nb(d.rouge * 100) + "\u00a0%");
+};
+const cleAppareils = () => JSON.stringify(d.appareils.map(a => [a.nom, a.va, a.pr]));
+const reelles = () => d.appareils.some(a => a.prise && a.prise !== "simulation");
+const compte = s => s >= 3600 ? Math.floor(s / 3600) + "\u00a0h\u00a0" + String(Math.floor(s % 3600 / 60)).padStart(2, "0") : s >= 60 ? Math.ceil(s / 60) + "\u00a0min" : Math.max(1, Math.ceil(s)) + "\u00a0s";
+let tableauAffiche = "";
+const montrerTableau = () => {
+  const rail = $("rail");
+  ecrire("aidetableau", DISTANT ? "Lecture seule. Pour basculer un appareil, ouvre la page de la carte chez toi." : d.simulation ? "Bascule un appareil pour voir la puissance changer." : reelles() ? "Les appareils avec une prise connectée sont vraiment commandés. Les autres sont des voyants." : "Voyants de démonstration : aucun appareil réel n'est commandé.");
+  if (cleAppareils() !== tableauAffiche) {
+    tableauAffiche = cleAppareils(); rail.replaceChildren();
+    d.appareils.forEach((a, i) => {
+    const b = creer("button", null, "disj"), fente = creer("div", null, "fente");
+    b.type = "button"; b.setAttribute("role", "switch"); fente.append(creer("div", null, "levier"));
+    b.append(fente, creer("b", a.nom, a.nom.length > 11 ? "long" : ""), creer("span", null, "position"), creer("span", null, "valeur"));
+    b.addEventListener("click", () => commander("/appareil", {i, on: d.appareils[i].on ? 0 : 1}));
+    rail.append(b);
+    });
+    const choisi = $("calcapp").value;
+    $("calcapp").replaceChildren(...d.appareils.map(a => new Option(a.nom)));
+    if (d.appareils.some(a => a.nom === choisi)) $("calcapp").value = choisi;
+  }
+  d.appareils.forEach((a, i) => {
+    const b = rail.children[i], texte = a.on && a.coupe ? "Délesté" : a.on ? "En marche" : "Arrêté";
+    b.disabled = DISTANT;
+    b.setAttribute("aria-checked", enMarche(a) ? "true" : "false"); b.classList.toggle("coupe", !!(a.on && a.coupe));
+    b.querySelector(".position").textContent = texte;
+    b.querySelector(".valeur").textContent = a.on && a.reste > 0 ? compte(a.reste) : nb(a.va) + "\u00a0VA";
+    b.setAttribute("aria-label", a.nom + ", " + nb(a.va) + " VA, " + texte.toLowerCase() + (a.on && a.reste > 0 ? ", encore " + compte(a.reste) : ""));
+  });
+};
+
+/* ---------- Courbe : glisser le doigt pour lire une valeur ---------- */
+let vise = null;
+const NS = "http://www.w3.org/2000/svg";
+const svg = (balise, attributs, texte) => { const e = document.createElementNS(NS, balise); for (const k in attributs) e.setAttribute(k, attributs[k]); if (texte != null) e.textContent = texte; return e; };
+const dessiner = () => {
+  const zone = $("courbe"), L = zone.clientWidth, H = zone.clientHeight, p = d.points;
+  if (!L || !p.length) return;
+  const bas = H - 20, haut = Math.max(d.max, ...p) * 1.12, x = i => p.length > 1 ? i * L / (p.length - 1) : L, y = v => bas - v / haut * (bas - 4);
+  zone.setAttribute("viewBox", "0 0 " + L + " " + H);
+  const e = [svg("line", {x1: 0, x2: L, y1: bas, y2: bas, stroke: "#8d9bae"})];
+  if (d.max > 0) {
+    e.push(svg("line", {x1: 0, x2: L, y1: y(d.max), y2: y(d.max), stroke: "#b3241a", "stroke-width": 1.5, "stroke-dasharray": "5 4"}));
+    e.push(svg("text", {x: 0, y: y(d.max) - 5}, "limite " + nb(d.max) + " VA"));
+  }
+  e.push(svg("path", {d: p.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join(""), fill: "none", stroke: "#1d55b0", "stroke-width": 2, "stroke-linejoin": "round"}));
+  e.push(svg("text", {x: 0, y: H - 4}, "il y a " + duree(d.duree)), svg("text", {x: L, y: H - 4, "text-anchor": "end"}, "maintenant"));
+  const i = vise == null ? p.length - 1 : Math.max(0, Math.min(p.length - 1, Math.round(vise / L * (p.length - 1))));
+  if (vise != null) e.push(svg("line", {x1: x(i), x2: x(i), y1: 4, y2: bas, stroke: "#14233a"}));
+  e.push(svg("circle", {cx: Math.min(x(i), L - 5), cy: y(p[i]), r: 5, fill: "#1d55b0", stroke: "#fff", "stroke-width": 2}));
+  zone.replaceChildren(...e);
+  const age = p.length > 1 ? Math.round(d.duree * (1 - i / (p.length - 1))) : 0;
+  ecrire("lecture", vise == null ? "Glisse pour lire une valeur" : (age ? "Il y a " + (age < 60 ? age + "\u00a0s" : Math.floor(age / 60) + "\u00a0min " + age % 60 + "\u00a0s") : "Maintenant") + " : " + nb(p[i]) + "\u00a0VA");
+  ecrire("pic", "Pic : " + nb(d.pic) + "\u00a0VA");
+};
+["pointerdown", "pointermove"].forEach(t => $("courbe").addEventListener(t, e => { vise = e.clientX - $("courbe").getBoundingClientRect().left; if (d) dessiner(); }));
+["pointerleave", "pointercancel"].forEach(t => $("courbe").addEventListener(t, () => { vise = null; if (d) dessiner(); }));
+addEventListener("resize", () => { if (d) { dessiner(); montrerEtat(); } });
+
+/* ---------- Delestage ---------- */
+const FAITS = ["coupé : puissance trop haute", "remis en marche", "allumé", "éteint", "allumé avec un minuteur", "éteint : minuteur fini", "allumé par son programme", "éteint par son programme", "allumé avec le bouton de la prise", "éteint par la prise"];
+const horaire = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+const minutes = t => /^\d\d:\d\d/.test(t) ? +t.slice(0, 2) * 60 + +t.slice(3, 5) : -1;
+let finAvis = 0;
+const direAppareil = texte => { ecrire("infoappareil", texte); clearTimeout(finAvis); finAvis = setTimeout(() => ecrire("infoappareil", ""), 6000); };
+const APPRENTI = ["", "Mesure en cours : n'allume et n'éteins rien d'autre pendant une minute.", "Appareil allumé, la carte mesure le saut de puissance…", "Puissance mesurée et enregistrée.", "Mesure impossible : l'appareil n'a pas démarré ou la puissance a trop bougé. Réessaie."];
+let fichesAffichees = "", fiches = [];
+// Une fiche est construite une fois par appareil, puis seuls ses textes changent :
+// ce que la personne est en train d'ecrire n'est jamais efface.
+const construireFiche = i => {
+  const f = {}, a = d.appareils[i], nom = a.nom, boite = creer("details"), titre = creer("summary"), gauche = creer("div"), corps = creer("div", null, "fiche");
+  const agir = async (chemin, valeurs, bien, mal) => direAppareil(await commander(chemin, {i, nom, ...valeurs}) ? bien : mal || "Impossible. Réessaie.");
+  const bouton = (texte, action, classe) => { const b = creer("button", texte, "bouton " + (classe || "second")); b.type = "button"; b.addEventListener("click", action); return b; };
+  f.etat = creer("small"); f.watts = creer("strong"); gauche.append(creer("b", nom), f.etat); titre.append(gauche, f.watts);
+  f.bilan = creer("p", null, "aide"); corps.append(f.bilan);
+  if (!DISTANT) {
+    // Minuteur
+    const lancer = n => agir("/minuteur", {minutes: n}, nom + " allumé pour " + compte(n * 60) + ".");
+    const libre = creer("input"); libre.inputMode = "numeric"; libre.placeholder = "minutes"; libre.setAttribute("aria-label", "Durée en minutes pour " + nom);
+    const l1 = creer("div", null, "choixduree"); l1.append(...[15, 30, 60, 120].map(n => bouton(compte(n * 60).replace("\u00a000", ""), () => lancer(n))), libre,
+      bouton("Démarrer", () => { const n = Math.round(+libre.value); if (n >= 1 && n <= 720) { libre.value = ""; lancer(n); } else { direAppareil("Entre une durée entre 1 et 720 minutes."); libre.focus(); } }, " "));
+    f.cout = creer("p", null, "aide");
+    // Programme
+    const choix = creer("select"), debut = creer("input"), fin = creer("input"), l2 = creer("div", null, "choixduree"), de = creer("label", "de"), a2 = creer("label", "à");
+    choix.setAttribute("aria-label", "Programme de " + nom); choix.append(new Option("Aucun programme", "-1"), new Option("Horaires fixes", "0"), new Option("Heures creuses", "-2"));
+    debut.type = fin.type = "time"; debut.value = a.debut >= 0 ? horaire(a.debut) : "22:00"; fin.value = a.fin >= 0 ? horaire(a.fin) : "06:00"; de.append(debut); a2.append(fin);
+    choix.value = a.debut >= 0 ? "0" : String(a.debut); f.creuses = choix.options[2];
+    const montrer = () => { de.hidden = a2.hidden = choix.value !== "0"; }; montrer(); choix.addEventListener("change", montrer);
+    l2.append(choix, de, a2, bouton("Enregistrer", () => {
+      const m1 = minutes(debut.value), m2 = minutes(fin.value), fixe = choix.value === "0";
+      if (fixe && (m1 < 0 || m2 < 0 || m1 === m2)) { direAppareil("Entre deux heures différentes."); return; }
+      agir("/programme", {debut: fixe ? m1 : choix.value, fin: fixe ? m2 : -1}, fixe ? nom + " s'allumera chaque jour à " + debut.value + " et s'éteindra à " + fin.value + "." : choix.value === "-2" ? nom + " suivra les heures creuses." : "Programme retiré.");
+    }));
+    f.horloge = creer("p", null, "aide");
+    // Puissance et prise
+    f.source = creer("p", null, "aide"); f.mesurer = bouton("Mesurer sa puissance", () => agir("/apprendre", {}, "", "Impossible. Réessaie."));
+    const adresse = creer("input"), l3 = creer("div", null, "choixduree"), l4 = creer("div", null, "choixduree");
+    adresse.inputMode = "decimal"; adresse.placeholder = "192.168.1.50"; adresse.autocomplete = "off"; adresse.setAttribute("aria-label", "Adresse de la prise de " + nom); f.adresse = adresse;
+    const poser = v => agir("/prise", {adresse: v}, v ? "Prise enregistrée. La carte essaie de la joindre." : "Prise retirée.", "Refusé. Éteins d'abord l'appareil, et entre une adresse de ta maison, comme 192.168.1.50.");
+    f.relier = bouton("Relier", () => { const v = adresse.value.trim().replace(/,/g, "."); if (/^\d+(\.\d+){3}$/.test(v)) poser(v); else { direAppareil("Entre l'adresse de la prise, par exemple 192.168.1.50."); adresse.focus(); } });
+    f.essai = bouton("Prise simulée", () => poser("simulation")); f.oter = bouton("Retirer la prise", () => poser(""));
+    f.prise = creer("p", null, "aide"); l3.append(f.mesurer); l4.append(adresse, f.relier, f.essai, f.oter);
+    f.retirer = bouton("Retirer " + nom + " de la liste", () => agir("/retirer", {}, nom + " retiré.", "Impossible. Éteins d'abord l'appareil, puis réessaie."), "danger");
+    corps.append(creer("h4", "Allumer pour une durée"), l1, f.cout, creer("h4", "Programme de chaque jour"), l2, f.horloge, creer("h4", "Puissance"), f.source, l3, creer("h4", "Prise connectée"), f.prise, l4, f.retirer);
+  }
+  boite.append(titre, corps); f.boite = boite; return f;
+};
+const montrerAppareils = () => {
+  const cle = d.appareils.map(a => a.nom).join("\n");
+  if (cle !== fichesAffichees) {
+    const ouverts = fiches.filter(f => f.boite.open).map(f => f.nom);
+    fichesAffichees = cle; fiches = d.appareils.map((a, i) => ({nom: a.nom, ...construireFiche(i)}));
+    fiches.forEach(f => { f.boite.open = ouverts.includes(f.nom); }); $("fiches").replaceChildren(...fiches.map(f => f.boite));
+  }
+  const mettre = (e, t) => { if (e.textContent !== t) e.textContent = t; }, t = tarif(), prix = d.contrat === "H" ? t.hp : t.base;
+  ecrire("aideappareils", DISTANT ? "Lecture seule. Les réglages se font chez toi, sur la page de la carte." : "Touche un appareil pour régler une durée, un programme ou une prise.");
+  fiches.forEach((f, i) => {
+    const a = d.appareils[i], plan = a.debut >= 0 ? "de " + horaire(a.debut) + " à " + horaire(a.fin) : a.debut === -2 ? "en heures creuses" : "";
+    mettre(f.etat, a.on && a.coupe ? "Délesté" + (a.reste > 0 ? ", minuteur en pause" : "") : a.on ? "En marche" + (a.reste > 0 ? ", encore " + compte(a.reste) : "") : "Arrêté" + (plan ? ", programmé " + plan : ""));
+    mettre(f.watts, a.ok && a.w >= 0 ? nb(a.w) + "\u00a0W" : nb(a.va) + "\u00a0VA");
+    f.boite.classList.toggle("marche", !!enMarche(a)); f.boite.classList.toggle("deleste", !!(a.on && a.coupe));
+    mettre(f.bilan, "Depuis l'allumage de la carte : " + nb(a.wh / 1000, 2) + "\u00a0kWh, " + nb(a.wh / 1000 * prix, 2) + euro + (a.prise ? ", mesuré par la prise." : ", estimé avec sa puissance."));
+    if (DISTANT) return;
+    mettre(f.cout, "Une heure coûte environ " + nb(a.va / 1000 * prix, 2) + euro + ". L'appareil s'éteint tout seul à la fin.");
+    f.creuses.disabled = d.periode < 0 && a.debut !== -2;
+    mettre(f.horloge, a.debut >= 0 && d.heure < 0 ? "En attente de l'heure : relie la carte au Wi-Fi de la maison." : (d.heure >= 0 ? "Il est " + horaire(d.heure) + " pour la carte. " : "Les horaires fixes demandent le Wi-Fi de la maison. ") + (d.periode < 0 ? "Le mode heures creuses demande un contrat heures creuses." : "En ce moment : heures " + (d.periode ? "creuses." : "pleines.")));
+    const etape = d.apprendre[0] === i ? d.apprendre[1] : 0, occupe = d.apprendre[1] === 1 || d.apprendre[1] === 2;
+    mettre(f.source, APPRENTI[etape] || "Le compteur ne donne que le total. La carte peut allumer l'appareil et mesurer de combien la puissance monte.");
+    f.mesurer.disabled = occupe; f.mesurer.hidden = !d.simulation && !a.prise;
+    if (f.mesurer.hidden && !etape) mettre(f.source, "Pour mesurer sa puissance, relie d'abord une prise connectée : la carte doit pouvoir l'allumer.");
+    mettre(f.prise, a.prise ? (a.prise === "simulation" ? "Prise simulée." : "Prise " + a.prise + ".") + (a.ok ? " Elle répond" + (a.w >= 0 ? " et mesure " + nb(a.w) + "\u00a0W." : ", sans mesure de puissance.") : " Elle ne répond pas : vérifie son adresse et son Wi-Fi.") : "Une prise Shelly Gen2 ou plus récente permet de vraiment couper et mesurer l'appareil. Vérifie qu'elle supporte sa puissance.");
+    f.adresse.hidden = f.relier.hidden = !!a.prise || DEMO; f.essai.hidden = !!a.prise || !d.simulation; f.oter.hidden = !a.prise;
+    f.retirer.disabled = d.appareils.length < 2;
+  });
+};
+const deplacer = (rang, pas) => {
+  const o = [...d.ordre]; [o[rang], o[rang + pas]] = [o[rang + pas], o[rang]];
+  commander("/ordre", {ordre: o.join(",")}).then(() => { const b = $("ordre").querySelector("[data-rang='" + (rang + pas) + "'][data-pas='" + pas + "']"); if (b && !b.disabled) b.focus(); });
+};
+let ordreAffiche = "";
+const montrerDelestage = () => {
+  ecrire("regle", "Au-dessus de " + nb(d.rouge * 100) + "\u00a0% de la limite, la carte coupe un appareil à la fois. Elle le remet quand la puissance peut rester sous " + nb(d.orange * 100) + "\u00a0% pendant " + d.delai + "\u00a0secondes.");
+  $("actif").setAttribute("aria-checked", d.delestage ? "true" : "false");
+  const cle = d.ordre.join() + cleAppareils();
+  if (cle !== ordreAffiche) {
+    ordreAffiche = cle;
+    $("ordre").replaceChildren(...d.ordre.map((i, rang) => {
+      const li = creer("li"), nom = creer("div", d.appareils[i].nom);
+      nom.append(creer("small", nb(d.appareils[i].va) + "\u00a0VA"));
+      li.append(creer("b", rang + 1), nom, ...[[-1, "Couper plus tôt", "M6 15l6-6 6 6"], [1, "Couper plus tard", "M6 9l6 6 6-6"]].map(([pas, texte, trace]) => {
+        const b = creer("button"), s = svg("svg", {viewBox: "0 0 24 24", "aria-hidden": "true"});
+        s.append(svg("path", {d: trace})); b.append(s); b.type = "button"; b.dataset.rang = rang; b.dataset.pas = pas;
+        b.setAttribute("aria-label", d.appareils[i].nom + " : " + texte.toLowerCase());
+        b.disabled = DISTANT || !d.ordre.hasOwnProperty(rang + pas); b.addEventListener("click", () => deplacer(rang, pas)); return b;
+      }));
+      return li;
+    }));
+    const jamais = d.appareils.filter(a => !a.pr).map(a => a.nom);
+    ecrire("jamais", jamais.length ? "Jamais coupé : " + jamais.join(", ") + "." : "");
+    $("ajouter").disabled = d.appareils.length >= MAX_APPAREILS;
+  }
+  $("journal").replaceChildren(...(d.journal.length ? d.journal.map(([age, nom, type]) => {
+    const li = creer("li"); li.append(creer("time", "il y a " + duree(age)), creer("span", nom + " " + FAITS[type])); return li;
+  }) : [creer("li", "Rien encore. Allume plusieurs appareils dans l'onglet Direct.")]));
+  if (!d.journal.length) $("journal").firstChild.style.display = "block";
+};
+const direAjout = texte => ecrire("infoajout", texte);
+$("ajout").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!d) return;
+  const nom = $("anom").value.trim(), va = Math.round(parseFloat($("ava").value.replace(/\s/g, "").replace(",", ".")));
+  if (!nom) { direAjout("Entre le nom de l'appareil."); $("anom").focus(); return; }
+  if (d.appareils.some(a => a.nom.toLowerCase() === nom.toLowerCase())) { direAjout("Cet appareil existe déjà. Choisis un autre nom."); $("anom").focus(); return; }
+  if (!(va >= 50 && va <= 12000)) { direAjout("Entre une puissance entre 50 et 12 000 watts."); $("ava").focus(); return; }
+  if (await commander("/ajouter", {nom, va, pr: $("apr").checked ? 1 : 0})) {
+    $("anom").value = $("ava").value = ""; direAjout(nom + " ajouté. " + (d.appareils.length >= MAX_APPAREILS ? "Le tableau est plein : " + MAX_APPAREILS + " appareils au maximum." : "Tu peux maintenant mesurer sa vraie puissance dans sa fiche."));
+  } else direAjout("Impossible de l'ajouter. Réessaie.");
+});
+$("actif").addEventListener("click", () => d && commander("/delestage", {actif: d.delestage ? 0 : 1}));
+
+/* ---------- Cout et offres ---------- */
+const kva = () => String(Math.round(d.max / 1000));
+const sorte = () => d.contrat === "H" ? "H" : "B";
+// Le tarif utilise : l'offre choisie, sinon le Tarif Bleu le plus recent connu
+const tarif = () => {
+  const deux = d.contrat === "H", o = d.offre;
+  if (o.nom && (deux ? o.hp > 0 && o.hc > 0 : o.base > 0)) return o;
+  const t = offres && offres.trv[sorte()][kva()];
+  if (t) return {nom: "Tarif Bleu EDF", date: "depuis le " + jour(offres.trv.date), base: t[1], hp: t[1], hc: t[2], abo: t[0]};
+  return {nom: "Tarif Bleu EDF", date: "de " + d.date, base: d.tbase, hp: d.thp, hc: d.thc, abo: 0};
+};
+const calculer = () => {
+  if (!d) return;
+  const a = d.appareils[Math.max(0, $("calcapp").selectedIndex)], h = +$("calcheures").value, kwh = a.va / 1000 * h * 30, t = tarif();
+  ecrire("calcduree", nb(h, h % 1 ? 1 : 0) + "\u00a0h");
+  ecrire("calceuros", nb(kwh * (d.contrat === "H" ? t.hp : t.base), 2) + euro + " par mois");
+  ecrire("calcdetail", nb(kwh) + "\u00a0kWh et " + masse(kwh * d.co2kwh) + " de CO₂ sur 30 jours, à pleine puissance" + (d.contrat === "H" ? " et en heures pleines." : "."));
+};
+const montrerCout = () => {
+  const deux = d.contrat === "H", connu = d.contrat !== "?", t = tarif();
+  $("lbase").hidden = deux; $("lhp").hidden = $("lhc").hidden = !deux;
+  ecrire("euros", d.energie >= 0 ? nb(deux ? (d.ehp * t.hp + d.ehc * t.hc) / 1000 : d.energie * t.base / 1000, 3) + euro : "–");
+  ecrire("energie", d.energie >= 0 ? nb(d.energie / 1000, 3) + "\u00a0kWh" : "–");
+  ecrire("contrat", connu ? (deux ? "Heures pleines / creuses" : "Base") + (d.max > 0 ? ", " + kva() + "\u00a0kVA" : "") : "Non reconnu, prix unique");
+  ecrire("nomoffre", t.nom);
+  ecrire("prixoffre", deux ? nb(t.hp, 4) + " / " + nb(t.hc, 4) + euro : nb(t.base, 4) + euro + "/kWh");
+  ecrire("abo", t.abo > 0 ? nb(t.abo, 2) + euro + "/mois" : "–");
+  ecrire("infooffre", message || (d.offre.nom && t.nom !== d.offre.nom ? "L'offre enregistrée ne correspond pas au contrat détecté : le Tarif Bleu est utilisé." : t.date ? "Prix TTC " + t.date + "." : "Prix TTC. Compare avec ta facture."));
+  $("bleu").hidden = DISTANT || !d.offre.nom;
+  calculer();
+};
+$("calcapp").addEventListener("change", calculer);
+$("calcheures").addEventListener("input", calculer);
+
+const listeOffres = () => offres ? offres.offres[sorte()][kva()] || [] : [];
+const choisies = () => listeOffres().filter(o => o[0] === $("fournisseur").value);
+const prixOffre = o => (o.length > 5 ? nb(o[4], 4) + euro + " en heures pleines, " + nb(o[5], 4) + euro + " en heures creuses" : nb(o[4], 4) + euro + " par kWh") + ", abonnement " + nb(o[3], 2) + euro + " par mois";
+const montrerDetail = () => {
+  const o = choisies()[$("nom").selectedIndex];
+  $("garder").disabled = !o;
+  ecrire("detail", o ? prixOffre(o) + (o[2] ? " (" + o[2].toLowerCase() + ")" : "") + ". Prix pour un nouveau contrat au " + jour(offres.date) + " : si tu as signé avant, vérifie ta facture." : "");
+};
+const montrerNoms = () => { $("nom").replaceChildren(...choisies().map(o => new Option(o[1]))); montrerDetail(); };
+const montrerListe = () => {
+  const cle = sorte() + kva() + (offres ? offres.date : chargement ? "..." : "");
+  if (cle === listeAffichee) return;
+  listeAffichee = cle;
+  const l = listeOffres();
+  $("liste").hidden = !l.length;
+  ecrire("sansliste", l.length ? offres.source : chargement && !offres ? "Chargement de la liste…" : offres ? "Aucune offre dans la liste pour cette puissance."
+    : location.hostname === "192.168.4.1" ? "Pour voir la liste, relie la carte au Wi-Fi de la maison (onglet Réglages), puis ouvre la page depuis ce Wi-Fi." : "Liste des offres introuvable. Vérifie la connexion Internet.");
+  if (l.length) { $("fournisseur").replaceChildren(...[...new Set(l.map(o => o[0]))].map(f => new Option(f))); montrerNoms(); }
+};
+const valable = o => o && o.offres && o.offres.B && o.offres.H && o.trv && o.trv.B && o.trv.H;
+const chargerOffres = async adresse => {
+  try { const o = JSON.parse(localStorage.getItem("offres")); if (valable(o)) offres = o; } catch (e) {}
+  chargement = true;
+  const arret = new AbortController(), minuteur = setTimeout(() => arret.abort(), 15000);
+  try {
+    const r = await fetch(adresse, {signal: arret.signal}), o = r.ok ? await r.json() : null;
+    if (valable(o)) { offres = o; try { localStorage.setItem("offres", JSON.stringify(o)); } catch (e) {} }
+  } catch (e) {}
+  clearTimeout(minuteur); chargement = false;
+  if (d) { montrerListe(); montrerCout(); }
+};
+const dire = texte => { message = texte; montrerCout(); setTimeout(() => { if (message === texte) { message = ""; montrerCout(); } }, 5000); };
+const enregistrer = async o => dire(await commander("/offre", o) ? "Offre enregistrée." : "Enregistrement impossible. Réessaie.");
+$("fournisseur").addEventListener("change", montrerNoms);
+$("nom").addEventListener("change", montrerDetail);
+$("garder").addEventListener("click", () => {
+  const o = choisies()[$("nom").selectedIndex], deux = o.length > 5;
+  enregistrer({nom: (o[0] + " - " + o[1]).slice(0, 60), base: deux ? 0 : o[4], hp: deux ? o[4] : 0, hc: deux ? o[5] : 0, abo: o[3]});
+});
+$("bleu").addEventListener("click", () => enregistrer({nom: "", base: 0, hp: 0, hc: 0, abo: 0}));
+$("manuel").addEventListener("click", () => {
+  if (!d) return;
+  const deux = d.contrat === "H", o = {nom: "Mon prix", base: deux ? 0 : lirePrix("prix"), hp: deux ? lirePrix("prixhp") : 0, hc: deux ? lirePrix("prixhc") : 0, abo: lirePrix("prixabo")};
+  if (deux ? o.hp && o.hc : o.base) enregistrer(o); else dire("Entre d'abord le prix du kWh.");
+});
+
+/* ---------- Climat ---------- */
+const masse = g => g < 1000 ? nb(g, g < 10 ? 1 : 0) + "\u00a0g" : nb(g / 1000, 1) + "\u00a0kg";
+const montrerClimat = () => {
+  if (d.energie >= 0) {
+    const g = d.energie / 1000 * d.co2kwh, m = g / d.co2km * 1000;
+    ecrire("co2", masse(g));
+    ecrire("trajet", "Autant qu'un trajet de " + (m < 1000 ? nb(m) + "\u00a0m" : nb(m / 1000, 1) + "\u00a0km") + " en voiture thermique.");
+  }
+  ecrire("methode", "Calcul avec " + nb(d.co2kwh, 1) + "\u00a0g de CO₂ équivalent par kWh, la moyenne française de l'ADEME pour 2024. Seule l'électricité est comptée.");
+  const l = sources(), plus = Math.max(...l.map(s => s.va), 1);
+  ecrire("co2h", "Environ " + masse(d.va / 1000 * d.co2kwh) + " par heure au total.");
+  const ul = $("sources");
+  while (ul.children.length < l.length) { const li = creer("li"), p = creer("p"), piste = creer("div", null, "piste"); p.append(creer("span"), creer("b")); piste.append(creer("i")); li.append(p, piste); ul.append(li); }
+  while (ul.children.length > l.length) ul.lastChild.remove();
+  l.sort((a, b) => b.va - a.va).forEach((s, i) => {
+    const li = ul.children[i];
+    li.querySelector("span").textContent = s.nom; li.querySelector("b").textContent = masse(s.va / 1000 * d.co2kwh) + "/h"; li.querySelector(".piste i").style.width = s.va / plus * 100 + "%";
+  });
+};
+
+/* ---------- Reglages ---------- */
+// Codes de esp_reset_reason()
+const DEPARTS = {1: "Branchement normal", 2: "Bouton de la carte", 3: "Redémarrage demandé", 4: "Erreur du programme", 5: "Programme bloqué", 6: "Programme bloqué", 7: "Programme bloqué", 9: "Tension trop basse : change de câble USB"};
+const montrerReglages = () => {
+  const ici = location.hostname === "192.168.4.1";
+  $("relier").hidden = !ici;
+  ecrire("maison", !CARTE ? "Ce réglage se fait sur la page de la carte."
+    : d.liaison === 2 ? "Carte reliée." + (ici ? " Mets ton téléphone sur le Wi-Fi de la maison, puis ouvre http://linky.local ou http://" + d.adresse : " Tu peux aussi ouvrir http://linky.local.")
+    : d.liaison === 1 ? "Connexion en cours…"
+    : d.liaison === 3 ? "Connexion impossible. Vérifie le nom, le mot de passe, et que le réseau est en 2,4 GHz."
+    : "Pas encore reliée. C'est utile pour choisir ton offre et garder Internet sur ton téléphone.");
+  ecrire("origine", DEMO ? "Démonstration en ligne" : d.simulation && DISTANT ? "Trames simulées, reçues à distance" : d.simulation ? "Trames simulées par la carte" : "Compteur Linky");
+  ecrire("erreurs", nb(d.erreurs));
+  $("motpublic").hidden = !d.motpublic;
+  ecrire("allumee", duree(d.allumee));
+  ecrire("depart", DEPARTS[d.depart] || "Cause inconnue");
+  $("lreconnexions").hidden = DEMO; ecrire("reconnexions", nb(d.reconnexions));
+};
+$("relier").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!$("ssid").value) { $("ssid").focus(); return; }
+  $("connecter").disabled = true;
+  try { await poster("/maison", {nom: $("ssid").value, code: $("code").value}); $("code").value = ""; ecrire("maison", "Connexion en cours… Si la page se coupe, reviens sur le Wi-Fi de la carte."); }
+  catch (err) { ecrire("maison", "Envoi impossible. Réessaie."); }
+  $("connecter").disabled = false;
+});
+
+/* ---------- Acces a distance ---------- */
+const DISTANCE = ["Pas encore réglé. Il permet de voir tes mesures sur le site en ligne, en lecture seule.", "Connexion au serveur en cours…", "Actif : la carte envoie ses mesures en direct.",
+  "Accès refusé : vérifie le nom d'utilisateur et le mot de passe.", "Serveur injoignable : vérifie l'adresse.", "En attente : relie d'abord la carte au Wi-Fi de la maison."];
+const montrerDistant = () => {
+  const ici = location.hostname === "192.168.4.1";
+  ecrire("titredistant", CARTE ? "Accès à distance" : "Voir ma carte à distance");
+  $("distant").hidden = CARTE ? !ici : DISTANT; $("dgarder").hidden = CARTE;
+  ecrire("dcompte", CARTE ? "Compte de la carte (publication)" : "Compte de lecture");
+  ecrire("dvalider", CARTE ? "Enregistrer dans la carte" : "Se connecter");
+  if (CARTE) {
+    ecrire("etatdistant", DISTANCE[d.distant] + (ici ? "" : " Pour le modifier, ouvre la page depuis le Wi-Fi de la carte."));
+    $("darreter").hidden = !ici || !d.distant; ecrire("darreter", "Arrêter l'accès à distance");
+  } else if (DISTANT) {
+    const [titre, texte] = distant.explication();
+    ecrire("etatdistant", d && distant.donnees() ? "Connecté. Dernière mesure reçue il y a " + duree(d.attente) + "." : titre + (texte ? (titre.endsWith("…") ? " " : ". ") + texte : ""));
+    $("darreter").hidden = false; ecrire("darreter", "Se déconnecter et revoir la démonstration");
+  } else ecrire("etatdistant", "Cette page est une démonstration. Si tu as réglé l'accès à distance sur ta carte, connecte-toi pour voir ses mesures.");
+};
+const nettoyer = a => a.trim().replace(/^[a-z]+:\/\//i, "").replace(/[:\/].*$/, "");
+$("distant").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = {adresse: nettoyer($("dadresse").value), utilisateur: $("dutilisateur").value.trim(), code: $("dcode").value};
+  const vide = [["dadresse", v.adresse], ["dutilisateur", v.utilisateur], ["dcode", v.code]].find(x => !x[1]);
+  if (vide) { $(vide[0]).focus(); return; }
+  if (!CARTE) {
+    try { ($("drester").checked ? localStorage : sessionStorage).setItem("acces", JSON.stringify(v)); } catch (err) { ecrire("etatdistant", "Ce navigateur bloque l'enregistrement. Quitte la navigation privée."); return; }
+    history.replaceState(null, "", "#direct"); location.reload(); return;
+  }
+  if (d && d.motpublic) { ecrire("etatdistant", "Change d'abord le mot de passe du Wi-Fi de la carte, dans Protection."); $("dwifi").open = true; return; }
+  const ok = await commander("/distant", v);
+  if (ok) $("dcode").value = ""; else ecrire("etatdistant", "Enregistrement impossible. Réessaie.");
+});
+$("darreter").addEventListener("click", () => {
+  if (CARTE) { commander("/distant", {adresse: "", utilisateur: "", code: ""}); return; }
+  try { sessionStorage.removeItem("acces"); localStorage.removeItem("acces"); } catch (e) {}
+  location.reload();
+});
+
+/* ---------- Affichage general ---------- */
+const afficher = recu => {
+  const premiere = !d;
+  d = recu;
+  if (premiere) chargerOffres(d.source);
+  $("mention").hidden = !d.simulation && !DISTANT; ecrire("mention", DEMO ? "Démo, données simulées" : DISTANT ? "À distance" + (d.simulation ? ", données simulées" : "") : "Données simulées");
+  montrerTableau(); montrerAppareils(); montrerDelestage(); montrerListe(); montrerCout(); montrerReglages(); if (!DISTANT) montrerDistant();
+  if (d.va < 0 || d.age > 15) { sansMesure("Aucune mesure du compteur", "Vérifie le branchement de la carte."); return; }
+  montrerEtat(); montrerClimat(); dessiner();
+};
+const boucle = async () => { if (DEMO) demo.mesurer(); if (!verrouille) await actualiser(); setTimeout(boucle, 2000); };
+if (DISTANT) {
+  // Lecture seule : on retire tout ce qui commande la carte
+  $("actif").disabled = true; $("gerer").hidden = true;
+  document.querySelectorAll("#cout details").forEach(x => { x.hidden = true; });
+  $("blocwifi").hidden = true; $("mention").hidden = false; ecrire("mention", "À distance");
+  distant.connecter();
+  document.addEventListener("visibilitychange", () => distant.cacher(document.hidden));
+}
+if (!CARTE) $("blocprotection").hidden = true;
+ouvrir(location.hash.slice(1));
+boucle();
+</script>
+</body>
+</html>
