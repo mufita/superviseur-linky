@@ -215,7 +215,8 @@ main{background:var(--blanc);min-height:calc(100vh - 54px)}
 <details id="gerer"><summary>Ajouter un appareil</summary>
 <form id="ajout">
 <label class="champ">Nom<input id="anom" maxlength="16" autocomplete="off" placeholder="Lave-vaisselle"></label>
-<label class="champ">Puissance en watts, écrite sur l'étiquette<input id="ava" inputmode="numeric" autocomplete="off" placeholder="1800"></label>
+<label class="champ">Puissance en watts (facultatif)<input id="ava" inputmode="numeric" autocomplete="off" placeholder="1800"></label>
+<p class="aide">Laisse vide si tu ne la connais pas : la prise connectée la mesurera.</p>
 <label class="case"><input type="checkbox" id="apr" checked>La carte peut le couper</label>
 <button class="bouton" id="ajouter">Ajouter l'appareil</button></form>
 <p class="retour-action aide" id="infoajout" role="status"></p></details></div>
@@ -357,7 +358,7 @@ const demo = {
   peser() {
     this.app.forEach(a => { a.m = a.on && !a.coupe ? 1 : 0; });
     this.va = 300 + Math.floor(Math.random() * 80) + this.app.reduce((s, a) => s + a.m * a.vraie, 0);
-    this.app.forEach(a => { a.ok = a.prise ? 1 : 0; a.w = !a.ok ? -1 : a.m ? a.vraie + Math.floor(Math.random() * 17) - 8 : 0; if (a.w > a.va * 1.05) a.va = Math.round(a.w / 10) * 10; });
+    this.app.forEach(a => { a.ok = a.prise ? 1 : 0; const w = !a.ok ? -1 : a.m ? a.vraie + Math.floor(Math.random() * 17) - 8 : 0, sure = Math.min(w, a.w); a.w = w; if (sure >= 20 && sure > a.va * 1.05) a.va = Math.round(sure / 10) * 10; });
   },
   basculer(i, on, type) { const a = this.app[i]; a.on = on; a.coupe = 0; if (!on) a.reste = 0; this.noter(i, type); },
   heure() { const h = new Date(); return h.getHours() * 60 + h.getMinutes(); },
@@ -408,7 +409,7 @@ const demo = {
     if (!this.calme) this.calme = t;
     else if (t - this.calme >= 20000) { this.app[i].coupe = 0; this.calme = 0; this.noter(i, 1); }
   },
-  candidat() { return [...this.ordre].reverse().find(i => this.app[i].on && this.app[i].coupe && this.va + this.app[i].va <= 0.75 * this.max); },
+  candidat() { return [...this.ordre].reverse().find(i => this.app[i].on && this.app[i].coupe && this.va + (this.app[i].va || 2500) <= 0.75 * this.max); },
   recevoir(chemin, v) {
     if (chemin === "/appareil") { this.basculer(+v.i, +v.on, +v.on ? 2 : 3); this.peser(); }
     if (chemin === "/minuteur") { this.app[v.i].reste = v.minutes * 60; this.basculer(v.i, 1, 4); this.peser(); }
@@ -417,7 +418,7 @@ const demo = {
     if (chemin === "/apprendre") { if (this.app[v.i].on) this.basculer(v.i, 0, 3); this.apprend = [v.i, 1]; this.essai = {i: v.i, base: [], sauts: [], debut: Date.now()}; }
     if (chemin === "/ordre") this.ordre = v.ordre.split(",").map(Number);
     if (chemin === "/ajouter") {
-      this.app.push({nom: v.nom, va: +v.va, vraie: Math.round(v.va * 0.88), pr: +v.pr, on: 0, coupe: 0, m: 0, reste: 0, debut: -1, fin: -1, prise: "", ok: 0, w: -1, wh: 0});
+      this.app.push({nom: v.nom, va: +v.va, vraie: Math.round(v.va * 0.88) || 600 + 10 * Math.floor(Math.random() * 181), pr: +v.pr, on: 0, coupe: 0, m: 0, reste: 0, debut: -1, fin: -1, prise: "", ok: 0, w: -1, wh: 0});
       if (+v.pr) this.ordre.push(this.app.length - 1);
     }
     if (chemin === "/retirer") {
@@ -682,7 +683,7 @@ const enMarche = a => a.on && !a.coupe;
 const sources = () => {
   // Une prise connectee donne la vraie puissance de l'appareil. Sans prise et avec un vrai
   // compteur, on ne la connait pas : elle reste dans "Autres usages".
-  const s = d.appareils.map((a, i) => ({nom: a.nom, va: a.ok && a.w >= 0 ? a.w : a.va, i, m: a.ok && a.w >= 0 ? a.w > 2 : d.simulation && a.m})).filter(a => a.m);
+  const s = d.appareils.map((a, i) => ({nom: a.nom, va: a.ok && a.w >= 0 ? a.w : a.va, i, m: a.ok && a.w >= 0 ? a.w > 2 : d.simulation && a.m && a.va})).filter(a => a.m);
   if (!d.simulation && !s.length) return [{nom: "Logement", va: d.va, i: -1}];
   return [{nom: "Autres usages", i: -1, va: Math.max(0, d.va - s.reduce((t, a) => t + a.va, 0))}, ...s];
 };
@@ -707,6 +708,7 @@ const montrerEtat = () => {
   $("repere").style.left = d.rouge * d.max / total * 100 + "%"; ecrire("repere", nb(d.rouge * 100) + "\u00a0%");
 };
 const cleAppareils = () => JSON.stringify(d.appareils.map(a => [a.nom, a.va, a.pr]));
+const puissance = a => a.va ? nb(a.va) + "\u00a0VA" : "à mesurer";
 const reelles = () => d.appareils.some(a => a.prise && a.prise !== "simulation");
 const compte = s => s >= 3600 ? Math.floor(s / 3600) + "\u00a0h\u00a0" + String(Math.floor(s % 3600 / 60)).padStart(2, "0") : s >= 60 ? Math.ceil(s / 60) + "\u00a0min" : Math.max(1, Math.ceil(s)) + "\u00a0s";
 let tableauAffiche = "";
@@ -731,8 +733,8 @@ const montrerTableau = () => {
     b.disabled = DISTANT;
     b.setAttribute("aria-checked", enMarche(a) ? "true" : "false"); b.classList.toggle("coupe", !!(a.on && a.coupe));
     b.querySelector(".position").textContent = texte;
-    b.querySelector(".valeur").textContent = a.on && a.reste > 0 ? compte(a.reste) : nb(a.va) + "\u00a0VA";
-    b.setAttribute("aria-label", a.nom + ", " + nb(a.va) + " VA, " + texte.toLowerCase() + (a.on && a.reste > 0 ? ", encore " + compte(a.reste) : ""));
+    b.querySelector(".valeur").textContent = a.on && a.reste > 0 ? compte(a.reste) : puissance(a);
+    b.setAttribute("aria-label", a.nom + ", " + puissance(a) + ", " + texte.toLowerCase() + (a.on && a.reste > 0 ? ", encore " + compte(a.reste) : ""));
   });
 };
 
@@ -824,15 +826,16 @@ const montrerAppareils = () => {
   fiches.forEach((f, i) => {
     const a = d.appareils[i], plan = a.debut >= 0 ? "de " + horaire(a.debut) + " à " + horaire(a.fin) : a.debut === -2 ? "en heures creuses" : "";
     mettre(f.etat, a.on && a.coupe ? "Délesté" + (a.reste > 0 ? ", minuteur en pause" : "") : a.on ? "En marche" + (a.reste > 0 ? ", encore " + compte(a.reste) : "") : "Arrêté" + (plan ? ", programmé " + plan : ""));
-    mettre(f.watts, a.ok && a.w >= 0 ? nb(a.w) + "\u00a0W" : nb(a.va) + "\u00a0VA");
+    mettre(f.watts, a.ok && a.w >= 0 ? nb(a.w) + "\u00a0W" : puissance(a));
     f.boite.classList.toggle("marche", !!enMarche(a)); f.boite.classList.toggle("deleste", !!(a.on && a.coupe));
-    mettre(f.bilan, "Depuis l'allumage de la carte : " + nb(a.wh / 1000, 2) + "\u00a0kWh, " + nb(a.wh / 1000 * prix, 2) + euro + (a.prise ? ", mesuré par la prise." : ", estimé avec sa puissance."));
+    mettre(f.bilan, !a.va && !a.prise ? "Sa puissance n'est pas encore connue : relie sa prise, ou mesure-la." : "Depuis l'allumage de la carte : " + nb(a.wh / 1000, 2) + "\u00a0kWh, " + nb(a.wh / 1000 * prix, 2) + euro + (a.prise ? ", mesuré par la prise." : ", estimé avec sa puissance."));
     if (DISTANT) return;
-    mettre(f.cout, "Une heure coûte environ " + nb(a.va / 1000 * prix, 2) + euro + ". L'appareil s'éteint tout seul à la fin.");
+    mettre(f.cout, (a.va ? "Une heure coûte environ " + nb(a.va / 1000 * prix, 2) + euro + ". " : "") + "L'appareil s'éteint tout seul à la fin.");
     f.creuses.disabled = d.periode < 0 && a.debut !== -2;
     mettre(f.horloge, a.debut >= 0 && d.heure < 0 ? "En attente de l'heure : relie la carte au Wi-Fi de la maison." : (d.heure >= 0 ? "Il est " + horaire(d.heure) + " pour la carte. " : "Les horaires fixes demandent le Wi-Fi de la maison. ") + (d.periode < 0 ? "Le mode heures creuses demande un contrat heures creuses." : "En ce moment : heures " + (d.periode ? "creuses." : "pleines.")));
     const etape = d.apprendre[0] === i ? d.apprendre[1] : 0, occupe = d.apprendre[1] === 1 || d.apprendre[1] === 2;
-    mettre(f.source, APPRENTI[etape] || "Le compteur ne donne que le total. La carte peut allumer l'appareil et mesurer de combien la puissance monte.");
+    mettre(f.source, APPRENTI[etape] || (a.ok && a.w >= 0 ? (a.va ? "Puissance la plus forte : " + nb(a.va) + "\u00a0VA. La prise la met à jour toute seule." : "Allume l'appareil : la prise mesurera sa puissance toute seule.") : "")
+      || "Le compteur ne donne que le total. La carte peut allumer l'appareil et mesurer de combien la puissance monte.");
     f.mesurer.disabled = occupe; f.mesurer.hidden = !d.simulation && !a.prise;
     if (f.mesurer.hidden && !etape) mettre(f.source, "Pour mesurer sa puissance, relie d'abord une prise connectée : la carte doit pouvoir l'allumer.");
     mettre(f.prise, a.prise ? (a.prise === "simulation" ? "Prise simulée." : "Prise " + a.prise + ".") + (a.ok ? " Elle répond" + (a.w >= 0 ? " et mesure " + nb(a.w) + "\u00a0W." : ", sans mesure de puissance.") : " Elle ne répond pas : vérifie son adresse et son Wi-Fi.") : "Une prise Shelly Gen2 ou plus récente permet de vraiment couper et mesurer l'appareil. Vérifie qu'elle supporte sa puissance.");
@@ -853,7 +856,7 @@ const montrerDelestage = () => {
     ordreAffiche = cle;
     $("ordre").replaceChildren(...d.ordre.map((i, rang) => {
       const li = creer("li"), nom = creer("div", d.appareils[i].nom);
-      nom.append(creer("small", nb(d.appareils[i].va) + "\u00a0VA"));
+      nom.append(creer("small", puissance(d.appareils[i])));
       li.append(creer("b", rang + 1), nom, ...[[-1, "Couper plus tôt", "M6 15l6-6 6 6"], [1, "Couper plus tard", "M6 9l6 6 6-6"]].map(([pas, texte, trace]) => {
         const b = creer("button"), s = svg("svg", {viewBox: "0 0 24 24", "aria-hidden": "true"});
         s.append(svg("path", {d: trace})); b.append(s); b.type = "button"; b.dataset.rang = rang; b.dataset.pas = pas;
@@ -875,12 +878,13 @@ const direAjout = texte => ecrire("infoajout", texte);
 $("ajout").addEventListener("submit", async e => {
   e.preventDefault();
   if (!d) return;
-  const nom = $("anom").value.trim(), va = Math.round(parseFloat($("ava").value.replace(/\s/g, "").replace(",", ".")));
+  const nom = $("anom").value.trim(), brut = $("ava").value.replace(/\s/g, "").replace(",", "."), va = brut ? Math.round(parseFloat(brut)) : 0;
   if (!nom) { direAjout("Entre le nom de l'appareil."); $("anom").focus(); return; }
   if (d.appareils.some(a => a.nom.toLowerCase() === nom.toLowerCase())) { direAjout("Cet appareil existe déjà. Choisis un autre nom."); $("anom").focus(); return; }
-  if (!(va >= 50 && va <= 12000)) { direAjout("Entre une puissance entre 50 et 12 000 watts."); $("ava").focus(); return; }
+  if (brut && !(va >= 50 && va <= 12000)) { direAjout("Entre une puissance entre 50 et 12 000 watts, ou laisse vide."); $("ava").focus(); return; }
   if (await commander("/ajouter", {nom, va, pr: $("apr").checked ? 1 : 0})) {
-    $("anom").value = $("ava").value = ""; direAjout(nom + " ajouté. " + (d.appareils.length >= MAX_APPAREILS ? "Le tableau est plein : " + MAX_APPAREILS + " appareils au maximum." : "Tu peux maintenant mesurer sa vraie puissance dans sa fiche."));
+    const fiche = fiches.find(f => f.nom === nom); if (fiche) fiche.boite.open = true;
+    $("anom").value = $("ava").value = ""; direAjout(nom + " ajouté. " + (d.appareils.length >= MAX_APPAREILS ? "Le tableau est plein : " + MAX_APPAREILS + " appareils au maximum." : va ? "Tu peux maintenant mesurer sa vraie puissance dans sa fiche." : "Relie sa prise dans sa fiche, puis allume-le : la puissance sera mesurée."));
   } else direAjout("Impossible de l'ajouter. Réessaie.");
 });
 $("actif").addEventListener("click", () => d && commander("/delestage", {actif: d.delestage ? 0 : 1}));
@@ -900,6 +904,7 @@ const calculer = () => {
   if (!d) return;
   const a = d.appareils[Math.max(0, $("calcapp").selectedIndex)], h = +$("calcheures").value, kwh = a.va / 1000 * h * 30, t = tarif();
   ecrire("calcduree", nb(h, h % 1 ? 1 : 0) + "\u00a0h");
+  if (!a.va) { ecrire("calceuros", "–"); ecrire("calcdetail", "La puissance de cet appareil n'est pas encore mesurée."); return; }
   ecrire("calceuros", nb(kwh * (d.contrat === "H" ? t.hp : t.base), 2) + euro + " par mois");
   ecrire("calcdetail", nb(kwh) + "\u00a0kWh et " + masse(kwh * d.co2kwh) + " de CO₂ sur 30 jours, à pleine puissance" + (d.contrat === "H" ? " et en heures pleines." : "."));
 };
