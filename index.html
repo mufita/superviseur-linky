@@ -117,6 +117,8 @@ a{color:var(--bleu)}
 .appareils summary strong{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .appareils .marche small{color:var(--bleu);font-weight:600}
 .appareils .deleste small{color:var(--orange);font-weight:600}
+.etapes{margin-top:10px;padding-left:22px;list-style:decimal}
+.etapes li{margin-bottom:8px}
 .avis{position:fixed;z-index:4;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));padding:12px 14px;border-radius:4px;background:var(--encre);color:#fff;font-size:15px}
 .avis:empty{display:none}
 .fiche{padding:2px 0 22px;max-width:560px}
@@ -290,6 +292,25 @@ main{background:var(--blanc);min-height:calc(100vh - 54px)}
 <label class="case" id="dgarder"><input type="checkbox" id="drester">Rester connecté sur cet appareil</label>
 <button class="bouton" id="dvalider">Se connecter</button></form>
 <button class="bouton second" id="darreter" hidden></button></div>
+<div class="bloc" id="blocvoix" hidden><h2>Commande vocale</h2>
+<p class="aide" id="etatvoix" role="status"></p>
+<div id="clevoix" hidden>
+<p class="alerte">Copie cette clé maintenant : elle ne sera plus affichée. Ne la partage pas et ne la mets pas sur GitHub.</p>
+<label class="champ">Adresse<input id="vadresse" readonly></label>
+<label class="champ">Clé<input id="vcle" readonly></label>
+<button class="bouton second" id="vcopier">Copier la clé</button></div>
+<button class="bouton" id="vcreer">Créer une clé vocale</button>
+<button class="bouton second" id="vsupprimer" hidden>Supprimer la clé</button>
+<details><summary>Régler Siri sur un iPhone</summary>
+<ol class="aide etapes"><li>Ouvre l'app Raccourcis, touche + et ajoute « Dicter du texte ».</li>
+<li>Ajoute « Obtenir le contenu de l'URL » et écris l'adresse ci-dessus.</li>
+<li>Ouvre les options de cette action. Méthode : POST. En-têtes : X-Cle, avec ta clé. Corps : JSON, avec un champ texte nommé phrase et la variable Texte dicté.</li>
+<li>Ajoute « Énoncer le texte » avec la variable Contenu de l'URL.</li>
+<li>Nomme le raccourci « Ma maison », puis dis : « Dis Siri, ma maison ».</li></ol></details>
+<details><summary>Essayer une phrase sans parler</summary>
+<form id="fvoix"><label class="champ">Phrase<input id="vphrase" maxlength="140" autocomplete="off" placeholder="Combien je consomme ?"></label>
+<button class="bouton">Envoyer la phrase</button></form>
+<p class="retour-action" id="vreponse" role="status"></p></details></div>
 <div class="bloc" id="blocprotection"><h2>Protection</h2>
 <p class="aide">Sans le code PIN, personne ne peut voir tes mesures ni commander la carte.</p>
 <p class="alerte" id="motpublic" hidden>Le Wi-Fi de la carte utilise encore le mot de passe d'exemple, visible sur GitHub. Change-le maintenant.</p>
@@ -635,6 +656,20 @@ $("fwifi").addEventListener("submit", async e => {
   try { await poster("/motdepasse", {nouveau: $("pwifi").value}); $("pwifi").value = ""; direProtection("Mot de passe changé. Si tu es sur le Wi-Fi de la carte, reconnecte-toi avec le nouveau."); }
   catch (err) { direProtection("Changement refusé. Utilise des lettres sans accent, des chiffres et des signes."); }
 });
+const reglerCle = async action => {
+  const r = await demander("/cle", {action}).catch(() => null), j = r && r.ok ? await r.json().catch(() => null) : null;
+  if (!j) { ecrire("etatvoix", "Impossible. Réessaie."); return; }
+  $("clevoix").hidden = !j.cle; $("vcle").value = j.cle; $("vadresse").value = "http://linky.local/voix"; await actualiser();
+};
+$("vcreer").addEventListener("click", () => { if (!d.voix || confirm("L'ancienne clé ne marchera plus. Continuer ?")) reglerCle("creer"); });
+$("vsupprimer").addEventListener("click", () => { if (confirm("Ton téléphone ne pourra plus commander la carte à la voix. Continuer ?")) reglerCle("supprimer"); });
+// La page est en http : navigator.clipboard n'y existe pas
+$("vcopier").addEventListener("click", () => { const c = $("vcle"); c.focus(); c.setSelectionRange(0, 99); ecrire("vcopier", document.execCommand("copy") ? "Clé copiée" : "Sélectionnée : copie-la"); setTimeout(() => ecrire("vcopier", "Copier la clé"), 3000); });
+$("fvoix").addEventListener("submit", async e => {
+  e.preventDefault(); if (!$("vphrase").value.trim()) return;
+  const r = await demander("/voix", {phrase: $("vphrase").value}).catch(() => null);
+  ecrire("vreponse", r ? await r.text() : "La carte ne répond pas."); actualiser();
+});
 $("feffacer").addEventListener("submit", async e => {
   e.preventDefault();
   try {
@@ -767,7 +802,7 @@ const dessiner = () => {
 addEventListener("resize", () => { if (d) { dessiner(); montrerEtat(); } });
 
 /* ---------- Delestage ---------- */
-const FAITS = ["coupé : puissance trop haute", "remis en marche", "allumé", "éteint", "allumé avec un minuteur", "éteint : minuteur fini", "allumé par son programme", "éteint par son programme", "allumé avec le bouton de la prise", "éteint par la prise"];
+const FAITS = ["coupé : puissance trop haute", "remis en marche", "allumé", "éteint", "allumé avec un minuteur", "éteint : minuteur fini", "allumé par son programme", "éteint par son programme", "allumé avec le bouton de la prise", "éteint par la prise", "allumé à la voix", "éteint à la voix"];
 const horaire = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
 const minutes = t => /^\d\d:\d\d/.test(t) ? +t.slice(0, 2) * 60 + +t.slice(3, 5) : -1;
 let finAvis = 0;
@@ -1004,6 +1039,9 @@ const montrerReglages = () => {
   ecrire("origine", DEMO ? "Démonstration en ligne" : d.simulation && DISTANT ? "Trames simulées, reçues à distance" : d.simulation ? "Trames simulées par la carte" : "Compteur Linky");
   ecrire("erreurs", nb(d.erreurs));
   $("motpublic").hidden = !d.motpublic;
+  $("blocvoix").hidden = !CARTE;
+  ecrire("etatvoix", d.voix ? "Active. Ton téléphone peut commander la carte, seulement sur le Wi-Fi de la maison." : "Parle à ton téléphone pour allumer, éteindre ou connaître ta consommation. La clé vocale remplace ton code PIN, qui reste secret.");
+  ecrire("vcreer", d.voix ? "Remplacer la clé" : "Créer une clé vocale"); $("vsupprimer").hidden = !d.voix;
   ecrire("allumee", duree(d.allumee));
   ecrire("depart", DEPARTS[d.depart] || "Cause inconnue");
   $("lreconnexions").hidden = DEMO; ecrire("reconnexions", nb(d.reconnexions));
